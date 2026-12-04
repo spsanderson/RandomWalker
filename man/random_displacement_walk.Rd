@@ -49,6 +49,7 @@ random_displacement_walk(.n = 10, .seed = Sys.Date())
 \seealso{
 Other Generator Functions:
 \code{\link[=brownian_motion]{brownian_motion()}},
+\code{\link[=chiral_random_walk]{chiral_random_walk()}},
 \code{\link[=custom_walk]{custom_walk()}},
 \code{\link[=discrete_walk]{discrete_walk()}},
 \code{\link[=double_pendulum_walk]{double_pendulum_walk()}},
@@ -77,6 +78,7 @@ Other Generator Functions:
 \code{\link[=random_wilcoxon_sr_walk]{random_wilcoxon_sr_walk()}}
 
 Other Discrete Distribution:
+\code{\link[=chiral_random_walk]{chiral_random_walk()}},
 \code{\link[=discrete_walk]{discrete_walk()}},
 \code{\link[=random_binomial_walk]{random_binomial_walk()}},
 \code{\link[=random_geometric_walk]{random_geometric_walk()}},

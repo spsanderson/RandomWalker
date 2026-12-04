@@ -3,6 +3,8 @@
 export(animate_double_pendulum)
 export(brownian_motion)
 export(cgmean)
+export(chiral_random_walk)
+export(chiral_signed_area)
 export(chmean)
 export(ckurtosis)
 export(cmean)
