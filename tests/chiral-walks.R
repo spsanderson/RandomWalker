@@ -2,7 +2,7 @@ library(RandomWalker)
 
 make_walk <- function(forward = 0, right = 0, left = 0, back = 0,
                       mix = 0, n = 5, step_length = 2) {
-  chiral_random_walk(3, n, step_length, forward, right, left, back, mix,
+  random_chiral_walk(3, n, step_length, forward, right, left, back, mix,
                      .samp = FALSE, .dimensions = 2)
 }
 
@@ -42,7 +42,7 @@ stopifnot(all(chiral_signed_area(left[left$step_number <= 3, ])$signed_area == 2
 
 # Check the weighted turn distribution by measuring consecutive moves.
 set.seed(312)
-mixed <- chiral_random_walk(1, 20001, .samp = FALSE, .dimensions = 2)
+mixed <- random_chiral_walk(1, 20001, .samp = FALSE, .dimensions = 2)
 x <- mixed$x[-1L]
 y <- mixed$y[-1L]
 dot <- head(x, -1L) * tail(x, -1L) + head(y, -1L) * tail(y, -1L)
@@ -65,11 +65,11 @@ fails <- function(expr, message) {
   result <- tryCatch(force(expr), error = conditionMessage)
   stopifnot(is.character(result), grepl(message, result, fixed = TRUE))
 }
-fails(chiral_random_walk(.n = 0), ".n must be a positive integer")
-fails(chiral_random_walk(.num_walks = 1.5), ".num_walks must be a positive integer")
-fails(chiral_random_walk(.step_length = Inf), ".step_length must be a positive finite number")
-fails(chiral_random_walk(.q_left = NA_real_), ".q_left must be a finite nonnegative number")
-fails(chiral_random_walk(.q_mix = -1), ".q_mix must be a finite nonnegative number")
+fails(random_chiral_walk(.n = 0), ".n must be a positive integer")
+fails(random_chiral_walk(.num_walks = 1.5), ".num_walks must be a positive integer")
+fails(random_chiral_walk(.step_length = Inf), ".step_length must be a positive finite number")
+fails(random_chiral_walk(.q_left = NA_real_), ".q_left must be a finite nonnegative number")
+fails(random_chiral_walk(.q_mix = -1), ".q_mix must be a finite nonnegative number")
 fails(make_walk(), "At least one turn weight must be positive")
 fails(chiral_signed_area(data.frame()), ".data must contain")
 fails(chiral_signed_area(right[c(1, 1), ]), "steps must be unique")
@@ -80,10 +80,10 @@ fails(chiral_signed_area(right), "cum_sum_x must contain only finite numbers")
 # Compare schema and metadata directly with the beta walk in each dimension.
 for (dimensions in 1:3) {
   beta <- random_beta_walk(.num_walks = 2, .n = 10, .dimensions = dimensions)
-  chiral <- chiral_random_walk(.num_walks = 2, .n = 10, .dimensions = dimensions)
+  chiral <- random_chiral_walk(.num_walks = 2, .n = 10, .dimensions = dimensions)
   stopifnot(identical(names(beta), names(chiral)), nrow(chiral) == 16L)
 }
-default <- chiral_random_walk()
+default <- random_chiral_walk()
 stopifnot(
   identical(attr(default, "samp"), TRUE),
   identical(attr(default, "replace"), TRUE),
@@ -95,7 +95,7 @@ stopifnot(
 )
 
 for (replace in c(FALSE, TRUE)) {
-  sampled <- chiral_random_walk(.num_walks = 2, .n = 10, .replace = replace,
+  sampled <- random_chiral_walk(.num_walks = 2, .n = 10, .replace = replace,
                                 .sample_size = 0.5, .dimensions = 2)
   stopifnot(
     identical(attr(sampled, "replace"), replace),
@@ -104,18 +104,18 @@ for (replace in c(FALSE, TRUE)) {
   )
 }
 set.seed(314)
-planar <- chiral_random_walk(.n = 8, .dimensions = 2)
+planar <- random_chiral_walk(.n = 8, .dimensions = 2)
 set.seed(314)
-projected <- chiral_random_walk(.n = 8)
+projected <- random_chiral_walk(.n = 8)
 set.seed(314)
-embedded <- chiral_random_walk(.n = 8, .dimensions = 3)
+embedded <- random_chiral_walk(.n = 8, .dimensions = 3)
 stopifnot(
   identical(projected$y, planar$y),
   identical(embedded$x, planar$x),
   identical(embedded$y, planar$y),
   all(embedded$z == 0),
-  nrow(chiral_random_walk(.sample_size = 0)) == 0,
-  all(chiral_random_walk(.n = 1, .replace = FALSE)$y == 0)
+  nrow(random_chiral_walk(.sample_size = 0)) == 0,
+  all(random_chiral_walk(.n = 1, .replace = FALSE)$y == 0)
 )
 first_walk <- planar[planar$walk_number == 1L, ]
 stopifnot(
@@ -127,11 +127,11 @@ stopifnot(
 )
 summary <- summarize_walks(planar, cum_prod_x, walk_number)
 stopifnot(nrow(summary) == 3L, all(summary$dimensions == 2),
-          all(summary$fns == "chiral_random_walk"))
+          all(summary$fns == "random_chiral_walk"))
 distance <- euclidean_distance(first_walk, cum_sum_x, cum_sum_y, TRUE)
 stopifnot(is.na(distance[1]), all(distance[-1L] == 1))
 
-fails(chiral_random_walk(.samp = NA), ".samp must be TRUE or FALSE")
-fails(chiral_random_walk(.replace = 0), ".replace must be TRUE or FALSE")
-fails(chiral_random_walk(.sample_size = 1.1), ".sample_size must be")
-fails(chiral_random_walk(.dimensions = 4), ".dimensions must be")
+fails(random_chiral_walk(.samp = NA), ".samp must be TRUE or FALSE")
+fails(random_chiral_walk(.replace = 0), ".replace must be TRUE or FALSE")
+fails(random_chiral_walk(.sample_size = 1.1), ".sample_size must be")
+fails(random_chiral_walk(.dimensions = 4), ".dimensions must be")

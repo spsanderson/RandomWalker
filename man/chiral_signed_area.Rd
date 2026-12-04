@@ -9,7 +9,7 @@ chiral_signed_area(.data)
 \arguments{
 \item{.data}{A data frame with columns \code{walk_number}, \code{step_number},
 \code{cum_sum_x}, and \code{cum_sum_y}, such as the two-dimensional output of
-\code{\link[=chiral_random_walk]{chiral_random_walk()}}. Walk identifiers must be present. Steps must be
+\code{\link[=random_chiral_walk]{random_chiral_walk()}}. Walk identifiers must be present. Steps must be
 finite and unique within each walk. Positions must be finite numbers.}
 }
 \value{
@@ -29,7 +29,7 @@ have zero signed area.
 }
 \examples{
 set.seed(123)
-walks <- chiral_random_walk(.n = 5, .q_forward = 0, .q_right = 1,
+walks <- random_chiral_walk(.n = 5, .q_forward = 0, .q_right = 1,
                            .q_left = 0, .q_back = 0, .q_mix = 0,
                            .samp = FALSE, .dimensions = 2)
 chiral_signed_area(walks)

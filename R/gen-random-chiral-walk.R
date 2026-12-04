@@ -37,17 +37,17 @@
 #'
 #' @examples
 #' set.seed(123)
-#' head(chiral_random_walk())
-#' walks <- chiral_random_walk(.num_walks = 2, .n = 10, .dimensions = 2)
+#' head(random_chiral_walk())
+#' walks <- random_chiral_walk(.num_walks = 2, .n = 10, .dimensions = 2)
 #' visualize_walks(walks, .pluck = c("cum_sum_x", "cum_sum_y"))
 #' summarize_walks(walks, cum_prod_x, walk_number)
 #'
-#' @name chiral_random_walk
+#' @name random_chiral_walk
 NULL
 
-#' @rdname chiral_random_walk
+#' @rdname random_chiral_walk
 #' @export
-chiral_random_walk <- function(.num_walks = 3, .n = 200, .step_length = 1,
+random_chiral_walk <- function(.num_walks = 3, .n = 200, .step_length = 1,
                                .q_forward = 0.3, .q_right = 0.4,
                                .q_left = 0.05, .q_back = 0.05, .q_mix = 0.2,
                                .samp = TRUE, .replace = TRUE,
@@ -146,7 +146,7 @@ chiral_random_walk <- function(.num_walks = 3, .n = 200, .step_length = 1,
     dplyr::ungroup()
 
   metadata <- c(list(n = n, num_walks = num_walks, periods = periods,
-                     fns = "chiral_random_walk", dimensions = .dimensions,
+                     fns = "random_chiral_walk", dimensions = .dimensions,
                      initial_value = 0, step_length = .step_length,
                      samp = .samp, replace = .replace,
                      sample_size = .sample_size, samp_size = samp_size), weights)
