@@ -56,6 +56,7 @@ Other Generator Functions:
 \code{\link[=random_beta_walk]{random_beta_walk()}},
 \code{\link[=random_binomial_walk]{random_binomial_walk()}},
 \code{\link[=random_cauchy_walk]{random_cauchy_walk()}},
+\code{\link[=random_chiral_walk]{random_chiral_walk()}},
 \code{\link[=random_chisquared_walk]{random_chisquared_walk()}},
 \code{\link[=random_exponential_walk]{random_exponential_walk()}},
 \code{\link[=random_f_walk]{random_f_walk()}},
@@ -79,6 +80,7 @@ Other Generator Functions:
 Other Discrete Distribution:
 \code{\link[=discrete_walk]{discrete_walk()}},
 \code{\link[=random_binomial_walk]{random_binomial_walk()}},
+\code{\link[=random_chiral_walk]{random_chiral_walk()}},
 \code{\link[=random_geometric_walk]{random_geometric_walk()}},
 \code{\link[=random_hypergeometric_walk]{random_hypergeometric_walk()}},
 \code{\link[=random_multinomial_walk]{random_multinomial_walk()}},
