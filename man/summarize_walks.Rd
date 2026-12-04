@@ -54,6 +54,10 @@ summarize_walks(walk_data, y, .group_var = NULL) |>
 # summarize_walks(walk_data, NULL, group) # This will trigger an error.
 
 }
+\seealso{
+Other Statistic Functions:
+\code{\link[=chiral_signed_area]{chiral_signed_area()}}
+}
 \author{
 Steven P. Sanderson II, MPH
 }
