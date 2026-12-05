@@ -12,10 +12,12 @@
 #'   for paths that cross themselves. Walks with fewer than three positions
 #'   have zero signed area.
 #'
-#' @param .data A data frame with columns `walk_number`, `step_number`,
-#'   `cum_sum_x`, and `cum_sum_y`, such as the two-dimensional output of
-#'   [random_chiral_walk()]. Walk identifiers must be present. Steps must be
-#'   finite and unique within each walk. Positions must be finite numbers.
+#' @param .data A walk returned by a RandomWalker generator, such as [random_chiral_walk()].
+#'   The walk must have a `dimensions` attribute of 2 or greater and contain
+#'   `walk_number`, `step_number`, `cum_sum_x`, and `cum_sum_y`. Only the x and y
+#'   coordinates are used, so 3D walks are measured in the xy plane. Walk
+#'   identifiers must be present. Steps must be finite and unique within each
+#'   walk. Positions must be finite numbers.
 #'
 #' @return A tibble with one row per walk and columns `walk_number` and
 #'   `signed_area` in squared units of the input coordinates.
