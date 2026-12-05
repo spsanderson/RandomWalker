@@ -33,6 +33,10 @@ NULL
 #' @rdname chiral_signed_area
 #' @export
 chiral_signed_area <- function(.data) {
+  atb <- get_attributes(.data)
+  if (atb$dimensions < 2) {
+    rlang::abort(".data must have at least 2 dimensions")
+  }
   numeric_columns <- c("step_number", "cum_sum_x", "cum_sum_y")
   required_columns <- c("walk_number", numeric_columns)
   if (!is.data.frame(.data) || !all(required_columns %in% names(.data))) {
