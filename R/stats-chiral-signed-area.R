@@ -51,8 +51,10 @@ chiral_signed_area <- function(.data) {
 
   .data |>
     dplyr::ungroup() |>
-    dplyr::group_by(walk_number) |>
-    dplyr::arrange(step_number, .by_group = TRUE) |>
+    dplyr::arrange(.data[["step_number"]]) |>
+    dplyr::group_by(.data[["walk_number"]]) |>
+    #dplyr::group_by(walk_number) |>
+    #dplyr::arrange(step_number, .by_group = TRUE) |>
     dplyr::summarize(
       signed_area = {
         x <- as.double(.data[["cum_sum_x"]])
