@@ -71,7 +71,10 @@ fails(random_chiral_walk(.step_length = Inf), ".step_length must be a positive f
 fails(random_chiral_walk(.q_left = NA_real_), ".q_left must be a finite nonnegative number")
 fails(random_chiral_walk(.q_mix = -1), ".q_mix must be a finite nonnegative number")
 fails(make_walk(), "At least one turn weight must be positive")
-fails(chiral_signed_area(data.frame()), ".data must contain")
+missing_x <- left
+missing_x$cum_sum_x <- NULL
+stopifnot(identical(attr(missing_x, "dimensions"), 2))
+fails(chiral_signed_area(missing_x), ".data must contain")
 fails(chiral_signed_area(right[c(1, 1), ]), "steps must be unique")
 right$cum_sum_x[1] <- Inf
 fails(chiral_signed_area(right), "cum_sum_x must contain only finite numbers")
@@ -113,10 +116,12 @@ stopifnot(
   identical(projected$y, planar$y),
   identical(embedded$x, planar$x),
   identical(embedded$y, planar$y),
+  identical(chiral_signed_area(embedded), chiral_signed_area(planar)),
   all(embedded$z == 0),
   nrow(random_chiral_walk(.sample_size = 0)) == 0,
   all(random_chiral_walk(.n = 1, .replace = FALSE)$y == 0)
 )
+fails(chiral_signed_area(projected), ".data must have at least 2 dimensions")
 first_walk <- planar[planar$walk_number == 1L, ]
 stopifnot(
   identical(first_walk$cum_sum_x, cumsum(first_walk$x)),
