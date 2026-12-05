@@ -1,13 +1,22 @@
-# RandomWalker (development version)
-
-- Add `random_chiral_walk()` for persistent and chiral square-lattice walks and
-  `chiral_signed_area()` to measure signed area along each path (#311).
-
 ---
 editor_options: 
   markdown: 
     wrap: 72
 ---
+
+# RandomWalker (development version)
+
+## Breaking Changes
+None
+
+## New Features
+
+1. Add `random_chiral_walk()` for persistent and chiral square-lattice walks and
+  `chiral_signed_area()` to measure signed area along each path (#311).
+
+## Minor Fixes and Improvements
+None
+
 
 # RandomWalker 1.1.0
 
