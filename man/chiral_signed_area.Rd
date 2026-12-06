@@ -7,10 +7,12 @@
 chiral_signed_area(.data)
 }
 \arguments{
-\item{.data}{A data frame with columns \code{walk_number}, \code{step_number},
-\code{cum_sum_x}, and \code{cum_sum_y}, such as the two-dimensional output of
-\code{\link[=random_chiral_walk]{random_chiral_walk()}}. Walk identifiers must be present. Steps must be
-finite and unique within each walk. Positions must be finite numbers.}
+\item{.data}{A walk returned by a RandomWalker generator, such as \code{\link[=random_chiral_walk]{random_chiral_walk()}}.
+The walk must have a \code{dimensions} attribute of 2 or greater and contain
+\code{walk_number}, \code{step_number}, \code{cum_sum_x}, and \code{cum_sum_y}. Only the x and y
+coordinates are used, so 3D walks are measured in the xy plane. Walk
+identifiers must be present. Steps must be finite and unique within each
+walk. Positions must be finite numbers.}
 }
 \value{
 A tibble with one row per walk and columns \code{walk_number} and
