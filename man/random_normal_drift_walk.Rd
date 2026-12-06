@@ -74,6 +74,7 @@ random_normal_drift_walk(.dimensions = 3) |>
 \seealso{
 Other Generator Functions:
 \code{\link[=brownian_motion]{brownian_motion()}},
+\code{\link[=ctrw_renewal_walk]{ctrw_renewal_walk()}},
 \code{\link[=custom_walk]{custom_walk()}},
 \code{\link[=discrete_walk]{discrete_walk()}},
 \code{\link[=double_pendulum_walk]{double_pendulum_walk()}},
@@ -104,6 +105,7 @@ Other Generator Functions:
 
 Other Continuous Distribution:
 \code{\link[=brownian_motion]{brownian_motion()}},
+\code{\link[=ctrw_renewal_walk]{ctrw_renewal_walk()}},
 \code{\link[=double_pendulum_walk]{double_pendulum_walk()}},
 \code{\link[=geometric_brownian_motion]{geometric_brownian_motion()}},
 \code{\link[=random_beta_walk]{random_beta_walk()}},
