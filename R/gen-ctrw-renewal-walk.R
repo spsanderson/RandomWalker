@@ -33,8 +33,8 @@
 #'   \item{`walk_number`}{Walk identifier stored as a factor.}
 #'   \item{`step_number`}{Row index within a walk, starting at 1.}
 #'   \item{`time_t`}{Elapsed time since the start of the walk.}
-#'   \item{`internal_state`}{State after the jump, used for the next wait.}
-#'   \item{`y`}{Position after the jump, or the starting position on the first row.}
+#'   \item{`internal_state`}{Internal state at this row, used to determine the next waiting time (0 at the start).}
+#'   \item{`y`}{Position at this row (starting position on the first row; updated after each jump).}
 #' }
 #' Attributes record the input parameters, number of rows per walk
 #' (`periods`), generator name (`fns`), and dimension count (`dimensions`).
