@@ -13,6 +13,8 @@ None
 
 1. Add `random_chiral_walk()` for persistent and chiral square-lattice walks and
   `chiral_signed_area()` to measure signed area along each path (#311).
+2. Add `ctrw_renewal_walk()` for continuous-time walks with state-dependent
+   waiting times and resets (#310).
 
 ## Minor Fixes and Improvements
 None
