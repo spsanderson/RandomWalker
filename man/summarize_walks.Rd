@@ -56,6 +56,7 @@ summarize_walks(walk_data, y, .group_var = NULL) |>
 }
 \seealso{
 Other Statistic Functions:
+\code{\link[=calibrate_walk_correlation]{calibrate_walk_correlation()}},
 \code{\link[=chiral_signed_area]{chiral_signed_area()}}
 }
 \author{

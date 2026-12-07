@@ -628,6 +628,36 @@ steps <- walks |> pull(y)
 t.test(steps, mu = 0)
 ```
 
+### Correlation Between Random Walks
+
+Independent walks can show strong correlations between their positions.
+Standard correlation tests and permutations of individual rows assume
+independent observations or exchangeable rows. Successive walk positions
+share earlier increments, so these tests can report an association too often.
+
+For Pearson, Spearman, and Kendall, `calibrate_walk_correlation()` returns the
+signed correlation between walk positions in `estimate`. To compute the
+two-sided Monte Carlo p-value (`p_brownian`), it compares `abs(estimate)` with
+absolute correlations from pairs of independent Brownian paths of the same
+length. Distance correlation is nonnegative and uses the upper tail of its
+Brownian reference distribution.
+
+The Brownian reference applies to equally spaced observations from walks
+with independent, identically distributed, mean-zero increments of finite
+positive variance. For non-Gaussian increments, the calibration is
+approximate. The function also reports the correlation between first
+differences in `increment_estimate`. When testing increments directly, use a
+test appropriate for their dependence structure.
+
+```{r brownian_correlation}
+set.seed(123)
+walk_x <- random_normal_walk(.num_walks = 1, .n = 100, .samp = FALSE)
+walk_y <- random_normal_walk(.num_walks = 1, .n = 100, .samp = FALSE)
+
+# Reads cum_sum_y as the position and compares its first differences.
+calibrate_walk_correlation(walk_x, walk_y, .method = "spearman", .n_sim = 199)
+```
+
 ## Next Steps
 
 - **Visualization Guide** - Visualize your analysis
