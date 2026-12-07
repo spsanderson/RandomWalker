@@ -35,8 +35,8 @@ A tibble with one row per starting point or jump.
 \item{\code{walk_number}}{Walk identifier stored as a factor.}
 \item{\code{step_number}}{Row index within a walk, starting at 1.}
 \item{\code{time_t}}{Elapsed time since the start of the walk.}
-\item{\code{internal_state}}{State after the jump, used for the next wait.}
-\item{\code{y}}{Position after the jump, or the starting position on the first row.}
+\item{\code{internal_state}}{Internal state at this row, used to determine the next waiting time (0 at the start).}
+\item{\code{y}}{Position at this row (starting position on the first row; updated after each jump).}
 }
 Attributes record the input parameters, number of rows per walk
 (\code{periods}), generator name (\code{fns}), and dimension count (\code{dimensions}).
