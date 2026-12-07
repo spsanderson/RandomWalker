@@ -39,6 +39,7 @@ chiral_signed_area(walks)
 }
 \seealso{
 Other Statistic Functions:
+\code{\link[=calibrate_walk_correlation]{calibrate_walk_correlation()}},
 \code{\link[=summarize_walks]{summarize_walks()}}
 }
 \author{
