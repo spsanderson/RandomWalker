@@ -15,6 +15,8 @@ None
   `chiral_signed_area()` to measure signed area along each path (#311).
 2. Add `ctrw_renewal_walk()` for continuous-time walks with state-dependent
    waiting times and resets (#310).
+3. Add `calibrate_walk_correlation()` to compare walk-level correlation with a
+   Brownian null distribution and report first-difference correlation (#309).
 
 ## Minor Fixes and Improvements
 None

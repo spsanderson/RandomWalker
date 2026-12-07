@@ -2,6 +2,7 @@
 
 export(animate_double_pendulum)
 export(brownian_motion)
+export(calibrate_walk_correlation)
 export(cgmean)
 export(chiral_signed_area)
 export(chmean)
