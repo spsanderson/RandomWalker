@@ -71,6 +71,7 @@ summarize_walks(walks, cum_prod_x, walk_number)
 \seealso{
 Other Generator Functions:
 \code{\link[=brownian_motion]{brownian_motion()}},
+\code{\link[=ctrw_renewal_walk]{ctrw_renewal_walk()}},
 \code{\link[=custom_walk]{custom_walk()}},
 \code{\link[=discrete_walk]{discrete_walk()}},
 \code{\link[=double_pendulum_walk]{double_pendulum_walk()}},
