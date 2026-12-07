@@ -635,12 +635,12 @@ Standard correlation tests and permutations of individual rows assume
 independent observations or exchangeable rows. Successive walk positions
 share earlier increments, so these tests can report an association too often.
 
-Use `calibrate_walk_correlation()` to compare the observed level correlation
-with correlations from independent Brownian paths of the same length. The
-reference applies to equally spaced observations from walks with independent,
-identically distributed, mean-zero increments of finite variance. For
-non-Gaussian increments, the calibration is an approximation. The function
-also reports the correlation of first differences as a separate diagnostic.
+Use `calibrate_walk_correlation()` to compare the observed absolute level
+correlation (two-sided for Pearson/Spearman/Kendall) with correlations from
+independent Brownian paths of the same length. The reference applies to
+equally spaced observations from walks with independent, identically
+distributed, mean-zero increments of finite variance. For non-Gaussian
+increments, the calibration is an approximation. The function
 When testing increments directly, use a test appropriate for their dependence
 structure.
 
