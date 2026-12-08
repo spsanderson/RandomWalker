@@ -11,7 +11,8 @@ calibrate_walk_correlation(
   .n_sim = 1000,
   .alpha = 0.05,
   .value_x = NULL,
-  .value_y = NULL
+  .value_y = NULL,
+  .null_model = c("auto", "brownian", "resampled")
 )
 }
 \arguments{
@@ -26,6 +27,12 @@ calibrate_walk_correlation(
 
 \item{.value_x, .value_y}{Position column names as character strings.
 If \code{NULL}, use \code{cum_sum_y} when present and \code{y} otherwise.}
+
+\item{.null_model}{How to simulate each input. \code{"auto"} follows its sampling
+attributes and reports a message when missing metadata requires a Brownian
+fallback. \code{"brownian"} disables resampling for both inputs. \code{"resampled"}
+requires sampling metadata for both inputs and follows each design,
+including \code{samp = FALSE} for an unsampled walk.}
 }
 \value{
 A one-row tibble with these columns:
@@ -41,7 +48,7 @@ A one-row tibble with these columns:
 }
 \description{
 Compare the correlation between two random-walk paths with a simulated
-Brownian reference distribution. Also report the correlation between their
+Gaussian random-walk reference distribution. Also report the correlation between their
 first differences.
 }
 \details{
@@ -51,13 +58,21 @@ in row order otherwise. Step numbers must be consecutive and must match
 when both inputs supply them. The selected position columns must contain
 finite numeric values and each must vary.
 
-The null model uses pairs of independent, drift-free Gaussian random walks
-of the observed length. The simulations use the cumulative positions from
-\code{\link[=random_normal_walk]{random_normal_walk()}} with increment resampling disabled. This reference
-targets equally spaced walks with independent, identically distributed,
-mean-zero increments of finite positive variance. It is approximate for
-non-Gaussian walks. Serial dependence, drift, or irregular observation times
-can change the null distribution.
+The test compares one position column per input in any dimension.
+Each simulation draws independent, mean-zero Gaussian increments for each
+walk. For an unsampled walk, it accumulates one draw per observation.
+For a sampled walk, it draws a fresh pool of \code{n} increments and samples
+from it using the recorded \code{replace} setting before accumulating positions.
+Repeated draws from the same pool can increase apparent correlation.
+
+The \code{samp} attribute identifies sampled walks. For these walks, \code{n} and
+\code{replace} are required. The observed row count sets the simulation length,
+which can be shorter than \code{samp_size} for a consecutive subset.
+The reference assumes equally spaced observations and independent,
+identically distributed increments with mean zero and finite positive
+variance before sampling. Calibration is approximate for non-Gaussian
+increments. It does not account for drift, persistent turns or other
+sources of serial dependence.
 
 Pearson, Spearman, and Kendall use the absolute correlation in the test.
 Distance uses the ordinary nonnegative sample distance correlation and
@@ -76,6 +91,10 @@ walk_x <- random_normal_walk(.num_walks = 1, .n = 50, .samp = FALSE)
 walk_y <- random_normal_walk(.num_walks = 1, .n = 50, .samp = FALSE)
 calibrate_walk_correlation(walk_x, walk_y, .n_sim = 99)
 calibrate_walk_correlation(walk_x, walk_y, .method = "distance", .n_sim = 99)
+
+# Both walks have 50 positions. Only the first uses replacement.
+sampled <- random_normal_walk(1, 100, .sample_size = 0.5)
+calibrate_walk_correlation(sampled, walk_y, .null_model = "resampled", .n_sim = 99)
 
 }
 \seealso{
