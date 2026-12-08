@@ -119,3 +119,70 @@ fails(calibrate_walk_correlation(x, y, .value_y = "missing"), ".value_y")
 fails(calibrate_walk_correlation(x, y, .n_sim = 1.5), ".n_sim")
 fails(calibrate_walk_correlation(x, y, .alpha = 1), ".alpha")
 fails(calibrate_walk_correlation(x, y, .method = "wrong"), "arg")
+
+# Each reference pair uses fresh pools and the design of each input.
+set.seed(309)
+for (dimension in 1:3) {
+  axis <- c("cum_sum_y", "cum_sum_x", "cum_sum_z")[dimension]
+  a <- random_normal_walk(1, 30, .sample_size = 0.8, .dimensions = dimension)
+  b <- random_normal_walk(1, 48, .sample_size = 0.5, .replace = FALSE,
+                          .dimensions = dimension)
+  for (method in c("spearman", "pearson", "kendall", "distance")) {
+    statistic <- if (method == "distance") distance_cor else {
+      function(x, y) cor(x, y, method = method)
+    }
+    set.seed(42)
+    actual <- calibrate_walk_correlation(a, b, method, 79, .value_x = axis,
+                                         .value_y = axis)
+    set.seed(42)
+    reference <- replicate(79, {
+      u <- cumsum(sample(rnorm(30), 24, replace = TRUE))
+      v <- cumsum(sample(rnorm(48), 24, replace = FALSE))
+      abs(statistic(u, v))
+    })
+    stopifnot(
+      isTRUE(all.equal(actual$estimate, statistic(a[[axis]], b[[axis]]))),
+      isTRUE(all.equal(actual$brownian_crit, sort(reference)[76])),
+      actual$p_brownian == (1 + sum(reference >= abs(actual$estimate))) / 80,
+      actual$reject_h0 == (actual$p_brownian <= 0.05)
+    )
+  }
+}
+
+# A sampled walk can be paired with an unsampled walk in either order.
+plain <- random_normal_walk(1, 24, .samp = FALSE)
+calibrate <- function(left, right, model = "auto") {
+  set.seed(123)
+  calibrate_walk_correlation(left, right, .n_sim = 99, .null_model = model)
+}
+for (left in list(plain, a)) {
+  right <- if (identical(left, plain)) a else plain
+  result <- calibrate(left, right)
+  stopifnot(identical(result, calibrate(left, right, "resampled")))
+  set.seed(123)
+  expected <- replicate(99, {
+    u <- if (attr(left, "samp")) sample(rnorm(30), 24, TRUE) else rnorm(24)
+    v <- if (attr(right, "samp")) sample(rnorm(30), 24, TRUE) else rnorm(24)
+    abs(cor(cumsum(u), cumsum(v), method = "spearman"))
+  })
+  stopifnot(isTRUE(all.equal(result$brownian_crit, sort(expected)[95])))
+}
+
+# Check the original default sampling design and explicit Brownian override.
+other <- random_normal_walk(1, 30)
+set.seed(123)
+expected <- replicate(99, abs(cor(cumsum(sample(rnorm(30), 24, TRUE)),
+                                  cumsum(sample(rnorm(30), 24, TRUE)),
+                                  method = "spearman")))
+stopifnot(isTRUE(all.equal(calibrate(a, other)$brownian_crit, sort(expected)[95])))
+bare <- data.frame(y = plain$cum_sum_y)
+notice <- capture.output(fallback <- calibrate(a, bare), type = "message")
+stopifnot(any(grepl(".data_y", notice, fixed = TRUE)),
+          identical(fallback, calibrate(a, plain)),
+          identical(calibrate(a, other, "brownian")$brownian_crit,
+                    calibrate(plain, plain)$brownian_crit))
+fails(calibrate(a, bare, "resampled"), ".data_y")
+fails(calibrate(a, other, "invalid"), "arg")
+fails(calibrate(a, structure(other, n = NA_real_)), ".data_y")
+fails(calibrate(structure(a, replace = NA), other), ".data_x")
+fails(calibrate(a, structure(other, samp_size = 12)), ".data_y")

@@ -19,7 +19,9 @@ None
    Brownian null distribution and report first-difference correlation (#309).
 
 ## Minor Fixes and Improvements
-None
+
+1. `calibrate_walk_correlation()` now matches each walk's sampling settings
+   by default. Use `.null_model = "brownian"` for the original calibration.
 
 
 # RandomWalker 1.1.0

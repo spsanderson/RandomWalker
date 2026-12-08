@@ -638,13 +638,21 @@ share earlier increments, so these tests can report an association too often.
 For Pearson, Spearman, and Kendall, `calibrate_walk_correlation()` returns the
 signed correlation between walk positions in `estimate`. To compute the
 two-sided Monte Carlo p-value (`p_brownian`), it compares `abs(estimate)` with
-absolute correlations from pairs of independent Brownian paths of the same
-length. Distance correlation is nonnegative and uses the upper tail of its
-Brownian reference distribution.
+absolute correlations from pairs of independent simulated paths of the same
+length. Distance correlation is nonnegative and uses the upper tail of the
+simulated distribution.
 
-The Brownian reference applies to equally spaced observations from walks
-with independent, identically distributed, mean-zero increments of finite
-positive variance. For non-Gaussian increments, the calibration is
+With `.null_model = "auto"`, each simulated walk follows its own sampling
+settings. For example, the default `random_normal_walk()` draws 80 steps
+with replacement from a pool of 100 increments. Each simulation draws a
+fresh pool for each walk and repeats that sampling process. If sampling
+metadata is missing, the function reports which input uses a Brownian
+reference. Use `"resampled"` to require metadata or `"brownian"` to disable
+resampling for both inputs.
+
+The reference assumes equally spaced observations and independent,
+identically distributed, mean-zero increments of finite positive variance
+before sampling. For non-Gaussian increments, the calibration is
 approximate. The function also reports the correlation between first
 differences in `increment_estimate`. When testing increments directly, use a
 test appropriate for their dependence structure.
@@ -656,6 +664,11 @@ walk_y <- random_normal_walk(.num_walks = 1, .n = 100, .samp = FALSE)
 
 # Reads cum_sum_y as the position and compares its first differences.
 calibrate_walk_correlation(walk_x, walk_y, .method = "spearman", .n_sim = 199)
+
+# Compare two 80-step paths with different sampling settings.
+sampled_x <- random_normal_walk(1, 100)
+sampled_y <- random_normal_walk(1, 160, .sample_size = 0.5, .replace = FALSE)
+calibrate_walk_correlation(sampled_x, sampled_y, .n_sim = 199)
 ```
 
 ## Next Steps
