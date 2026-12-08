@@ -5,7 +5,7 @@
 #'
 #' @description
 #' Compare the correlation between two random-walk paths with a simulated
-#' Brownian reference distribution. Also report the correlation between their
+#' Gaussian random-walk reference distribution. Also report the correlation between their
 #' first differences.
 #'
 #' @details
@@ -15,13 +15,21 @@
 #' when both inputs supply them. The selected position columns must contain
 #' finite numeric values and each must vary.
 #'
-#' The null model uses pairs of independent, drift-free Gaussian random walks
-#' of the observed length. The simulations use the cumulative positions from
-#' [random_normal_walk()] with increment resampling disabled. This reference
-#' targets equally spaced walks with independent, identically distributed,
-#' mean-zero increments of finite positive variance. It is approximate for
-#' non-Gaussian walks. Serial dependence, drift, or irregular observation times
-#' can change the null distribution.
+#' The test compares one position column per input in any dimension.
+#' Each simulation draws independent, mean-zero Gaussian increments for each
+#' walk. For an unsampled walk, it accumulates one draw per observation.
+#' For a sampled walk, it draws a fresh pool of `n` increments and samples
+#' from it using the recorded `replace` setting before accumulating positions.
+#' Repeated draws from the same pool can increase apparent correlation.
+#'
+#' The `samp` attribute identifies sampled walks. For these walks, `n` and
+#' `replace` are required. The observed row count sets the simulation length,
+#' which can be shorter than `samp_size` for a consecutive subset.
+#' The reference assumes equally spaced observations and independent,
+#' identically distributed increments with mean zero and finite positive
+#' variance before sampling. Calibration is approximate for non-Gaussian
+#' increments. It does not account for drift, persistent turns or other
+#' sources of serial dependence.
 #'
 #' Pearson, Spearman, and Kendall use the absolute correlation in the test.
 #' Distance uses the ordinary nonnegative sample distance correlation and
@@ -41,6 +49,11 @@
 #' @param .alpha Significance level strictly between 0 and 1.
 #' @param .value_x,.value_y Position column names as character strings.
 #'   If `NULL`, use `cum_sum_y` when present and `y` otherwise.
+#' @param .null_model How to simulate each input. `"auto"` follows its sampling
+#'   attributes and reports a message when missing metadata requires a Brownian
+#'   fallback. `"brownian"` disables resampling for both inputs. `"resampled"`
+#'   requires sampling metadata for both inputs and follows each design,
+#'   including `samp = FALSE` for an unsampled walk.
 #'
 #' @return A one-row tibble with these columns:
 #' \describe{
@@ -60,6 +73,10 @@
 #' calibrate_walk_correlation(walk_x, walk_y, .n_sim = 99)
 #' calibrate_walk_correlation(walk_x, walk_y, .method = "distance", .n_sim = 99)
 #'
+#' # Both walks have 50 positions. Only the first uses replacement.
+#' sampled <- random_normal_walk(1, 100, .sample_size = 0.5)
+#' calibrate_walk_correlation(sampled, walk_y, .null_model = "resampled", .n_sim = 99)
+#'
 #' @name calibrate_walk_correlation
 NULL
 
@@ -69,8 +86,10 @@ calibrate_walk_correlation <- function(.data_x, .data_y,
                                        .method = c("spearman", "kendall",
                                                    "pearson", "distance"),
                                        .n_sim = 1000, .alpha = 0.05,
-                                       .value_x = NULL, .value_y = NULL) {
+                                       .value_x = NULL, .value_y = NULL,
+                                       .null_model = c("auto", "brownian", "resampled")) {
   method <- match.arg(.method)
+  model <- match.arg(.null_model)
   if (!is.numeric(.n_sim) || length(.n_sim) != 1L || !is.finite(.n_sim) ||
       .n_sim < 1 || .n_sim > .Machine$integer.max || .n_sim != floor(.n_sim)) {
     rlang::abort(".n_sim must be a positive integer.")
@@ -115,19 +134,14 @@ calibrate_walk_correlation <- function(.data_x, .data_y,
     NA_real_
   }
 
-  # Use independent axes and limit the number of simulated rows held at once.
-  batch_size <- 64L
+  simulate_x <- walk_null_generator(.data_x, n, model, ".data_x")
+  simulate_y <- walk_null_generator(.data_y, n, model, ".data_y")
   null_statistics <- numeric(.n_sim)
-  for (start in seq.int(1L, .n_sim, by = batch_size)) {
-    count <- min(batch_size, .n_sim - start + 1L)
-    simulated <- random_normal_walk(.num_walks = count, .n = n, .sd = 1,
-                                    .samp = FALSE, .dimensions = 2)
-    for (i in seq_len(count)) {
-      rows <- (i - 1) * n + seq_len(n)
-      null_statistics[start + i - 1] <- abs(correlation(
-        simulated$cum_sum_x[rows], simulated$cum_sum_y[rows]
-      ))
-    }
+  for (i in seq_len(.n_sim)) {
+    # Draw in a fixed order, independent of how the method evaluates arguments.
+    simulated_x <- simulate_x()
+    simulated_y <- simulate_y()
+    null_statistics[i] <- abs(correlation(simulated_x, simulated_y))
   }
 
   observed <- abs(estimate)
@@ -145,6 +159,37 @@ calibrate_walk_correlation <- function(.data_x, .data_y,
                 increment_estimate = increment_estimate,
                 brownian_crit = critical, p_brownian = p_value,
                 reject_h0 = p_value <= .alpha)
+}
+
+walk_null_generator <- function(data, n, model, data_arg) {
+  brownian <- function() cumsum(stats::rnorm(n))
+  sampled <- attr(data, "samp", exact = TRUE)
+  if (model == "brownian" || identical(sampled, FALSE)) {
+    return(brownian)
+  }
+
+  pool <- attr(data, "n", exact = TRUE)
+  replace <- attr(data, "replace", exact = TRUE)
+  size <- attr(data, "samp_size", exact = TRUE)
+  if (is.null(sampled) || is.null(pool) || is.null(replace)) {
+    if (model == "resampled") {
+      rlang::abort(paste(data_arg, "requires sampling metadata for resampled calibration."))
+    }
+    message(data_arg, " has incomplete sampling metadata. Assuming a Brownian walk.")
+    return(brownian)
+  }
+
+  # A consecutive subset can contain fewer rows than the original sample.
+  valid_count <- function(value) {
+    is.numeric(value) && length(value) == 1L && is.finite(value) &&
+      value >= n && value <= .Machine$integer.max && value == floor(value)
+  }
+  if (!isTRUE(sampled) || !is.logical(replace) || length(replace) != 1L ||
+      is.na(replace) || !valid_count(pool) ||
+      (!is.null(size) && (!valid_count(size) || size > pool))) {
+    rlang::abort(paste(data_arg, "has inconsistent sampling metadata."))
+  }
+  function() cumsum(sample(stats::rnorm(pool), n, replace = replace))
 }
 
 walk_correlation_path <- function(data, column, data_arg, column_arg) {
