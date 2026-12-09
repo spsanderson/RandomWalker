@@ -67,6 +67,7 @@ visualize_walks(walks, .pluck = "y")
 }
 \seealso{
 Other Generator Functions:
+\code{\link[=adaptive_walk]{adaptive_walk()}},
 \code{\link[=brownian_motion]{brownian_motion()}},
 \code{\link[=custom_walk]{custom_walk()}},
 \code{\link[=discrete_walk]{discrete_walk()}},

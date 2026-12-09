@@ -89,6 +89,7 @@ random_poisson_walk(.dimensions = 3, .lambda = c(1, 2, 3)) |>
 }
 \seealso{
 Other Generator Functions:
+\code{\link[=adaptive_walk]{adaptive_walk()}},
 \code{\link[=brownian_motion]{brownian_motion()}},
 \code{\link[=ctrw_renewal_walk]{ctrw_renewal_walk()}},
 \code{\link[=custom_walk]{custom_walk()}},
