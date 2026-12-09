@@ -186,3 +186,34 @@ fails(calibrate(a, other, "invalid"), "arg")
 fails(calibrate(a, structure(other, n = NA_real_)), ".data_y")
 fails(calibrate(structure(a, replace = NA), other), ".data_x")
 fails(calibrate(a, structure(other, samp_size = 12)), ".data_y")
+
+# Warn once when either input is an Elephant walk, without changing results.
+elephant <- random_elephant_walk(1, 24, .memory_prob = 1, .initial_bias = 1)
+warning_text <- paste("Brownian calibration is not appropriate for Elephant walks;",
+                      "its p-values can be too small even when the walks are independent.")
+check_elephant_warning <- function(left, right, model = "auto", expected = TRUE) {
+  warnings <- character()
+  result <- withCallingHandlers(
+    suppressMessages(calibrate(left, right, model)),
+    warning = function(w) {
+      warnings <<- c(warnings, conditionMessage(w))
+      invokeRestart("muffleWarning")
+    }
+  )
+  stopifnot(identical(warnings, if (expected) warning_text else character()))
+  result
+}
+
+untagged <- elephant
+attr(untagged, "fns") <- NULL
+stopifnot(
+  identical(check_elephant_warning(elephant, plain),
+            calibrate(untagged, plain, "brownian")),
+  identical(check_elephant_warning(plain, elephant),
+            calibrate(plain, untagged, "brownian")),
+  identical(check_elephant_warning(elephant, elephant, "brownian"),
+            calibrate(untagged, untagged, "brownian")),
+  identical(check_elephant_warning(plain, plain, expected = FALSE),
+            calibrate(plain, plain))
+)
+fails(calibrate(elephant, plain, "resampled"), ".data_x")
