@@ -69,8 +69,6 @@ across walks at a given step.
 set.seed(325)
 walks <- adaptive_walk(.n = 10, .se_target = 0.02, .samp = FALSE,
                        .prior = seq(0, 0.1, length.out = 10))
-attr(walks, "adaptive_n_walks")
-attr(walks, "estimated_se")
 head(walks)
 
 }
