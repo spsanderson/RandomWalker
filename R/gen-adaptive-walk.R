@@ -42,6 +42,7 @@
 #'   value offsets the sum, minimum, maximum and mean and multiplies the
 #'   running product of one plus the axis value. With a prior, each axis
 #'   also has a residual column such as `residual_y`. Attributes
+#'   When available, `source_fns` identifies the underlying generator.
 #'   `adaptive_n_walks` and `estimated_se` report the budget and pilot-based
 #'   standard error.
 #'
@@ -198,6 +199,7 @@ adaptive_walk <- function(.walk_fn = random_normal_walk, .n = 100,
   attr(res, "dimensions") <- as.integer(.dimensions)
   attr(res, "initial_value") <- initial_value
   attr(res, "fns") <- "adaptive_walk"
+  attr(res, "source_fns") <- attr(pilot, "fns", exact = TRUE)
   attr(res, "adaptive_n_walks") <- num_walks
   attr(res, "estimated_se") <- sqrt(pilot_var / num_walks)
   res
