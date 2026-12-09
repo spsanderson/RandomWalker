@@ -77,6 +77,7 @@ brownian_motion(.dimensions = 3) |>
 }
 \seealso{
 Other Generator Functions:
+\code{\link[=adaptive_walk]{adaptive_walk()}},
 \code{\link[=ctrw_renewal_walk]{ctrw_renewal_walk()}},
 \code{\link[=custom_walk]{custom_walk()}},
 \code{\link[=discrete_walk]{discrete_walk()}},

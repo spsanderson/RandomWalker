@@ -78,6 +78,7 @@ random_cauchy_walk(.dimensions = 3, .location = c(0, 1, 2), .scale = c(1, 2, 3))
 }
 \seealso{
 Other Generator Functions:
+\code{\link[=adaptive_walk]{adaptive_walk()}},
 \code{\link[=brownian_motion]{brownian_motion()}},
 \code{\link[=ctrw_renewal_walk]{ctrw_renewal_walk()}},
 \code{\link[=custom_walk]{custom_walk()}},
