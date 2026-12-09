@@ -217,3 +217,30 @@ stopifnot(
             calibrate(plain, plain))
 )
 fails(calibrate(elephant, plain, "resampled"), ".data_x")
+
+# The adaptive wrapper preserves the source generator for the same warning.
+wrapped_elephants <- adaptive_walk(
+  random_elephant_walk, .n = 24, .pilot_walks = 2, .max_walks = 2,
+  .memory_prob = 1, .initial_bias = 1
+)
+wrapped_normal_walks <- adaptive_walk(
+  random_normal_walk, .n = 24, .pilot_walks = 2, .max_walks = 2,
+  .samp = FALSE
+)
+wrapped <- wrapped_elephants[seq_len(24), ]
+wrapped_normal <- wrapped_normal_walks[seq_len(24), ]
+
+stopifnot(
+  identical(attr(wrapped, "fns"), "adaptive_walk"),
+  isTRUE(all.equal(wrapped$cum_sum_y, elephant$cum_sum_y)),
+  identical(check_elephant_warning(wrapped, plain),
+            calibrate(untagged, plain, "brownian")),
+  identical(check_elephant_warning(plain, wrapped),
+            calibrate(plain, untagged, "brownian")),
+  identical(check_elephant_warning(wrapped, elephant, "brownian"),
+            calibrate(untagged, untagged, "brownian")),
+  identical(check_elephant_warning(wrapped_normal, plain, expected = FALSE),
+            calibrate(wrapped_normal, plain)),
+  identical(attr(wrapped, "source_fns"), "random_elephant_walk"),
+  identical(attr(wrapped_normal, "source_fns"), "random_normal_walk")
+)

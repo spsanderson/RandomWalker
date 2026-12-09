@@ -44,6 +44,7 @@ running sum, product, minimum, maximum and mean columns. The initial
 value offsets the sum, minimum, maximum and mean and multiplies the
 running product of one plus the axis value. With a prior, each axis
 also has a residual column such as \code{residual_y}. Attributes
+When available, \code{source_fns} identifies the underlying generator.
 \code{adaptive_n_walks} and \code{estimated_se} report the budget and pilot-based
 standard error.
 }
