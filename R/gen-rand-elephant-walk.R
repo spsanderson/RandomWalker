@@ -100,7 +100,10 @@ random_elephant_walk <- function(.num_walks = 10, .n = 200,
     as.vector(steps[, columns, drop = FALSE])
   }) |>
     stats::setNames(step_names)
-  position_columns <- stats::setNames(step_names, axes)
+  position_exprs <- rlang::set_names(
+    purrr::map(step_names, ~ rlang::expr(.initial_value + cumsum(.data[[!!.x]]))),
+    axes
+  )
 
   result <- dplyr::tibble(
     walk_number = factor(rep(walk_ids, each = .n), levels = walk_ids),
@@ -108,8 +111,7 @@ random_elephant_walk <- function(.num_walks = 10, .n = 200,
     !!!step_columns
   ) |>
     dplyr::group_by(.data$walk_number) |>
-    dplyr::mutate(dplyr::across(dplyr::all_of(position_columns),
-                               ~ .initial_value + cumsum(.x))) |>
+    dplyr::mutate(!!!position_exprs) |>
     dplyr::ungroup()
 
   structure(result,
