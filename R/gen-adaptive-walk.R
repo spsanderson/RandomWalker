@@ -32,7 +32,9 @@
 #' @param .max_walks Maximum total count, including the pilot walks.
 #' @param ... Named generator arguments, such as `.mu`, `.sd`, `.samp`,
 #'   `.dimensions` (1, 2, or 3), or `.initial_value`. The wrapper supplies
-#'   `.num_walks` automatically.
+#'   `.num_walks` automatically. A supplied `.seed` initializes the pilot.
+#'   The generator receives `.seed = NULL` for additional walks to continue
+#'   the same random-number stream.
 #' @param .prior Optional finite numeric baseline shared across axes. Supply
 #'   one value or a vector with one value per returned step.
 #'
@@ -108,7 +110,8 @@ adaptive_walk <- function(.walk_fn = random_normal_walk, .n = 100,
 
   # Generate in batches so the underlying generator can vectorize its draws.
   generate_batch <- function(count) {
-    batch <- .walk_fn(.num_walks = count, .n = num_steps, ...)
+    batch_args <- c(list(.num_walks = count, .n = num_steps), args)
+    batch <- do.call(.walk_fn, batch_args, quote = TRUE)
     if (!is.data.frame(batch) ||
         !all(c("walk_number", "step_number", "y") %in% names(batch)) ||
         anyNA(batch$walk_number) || !is.numeric(batch$step_number) ||
@@ -161,10 +164,20 @@ adaptive_walk <- function(.walk_fn = random_normal_walk, .n = 100,
 
   # Size the second batch using the last observed y of each pilot walk.
   terminal_y <- res$y[res$step_number == periods]
-  pilot_var <- stats::var(terminal_y)
-  required <- if (pilot_var == 0) 0 else ceiling(safety_factor * pilot_var / se_target^2)
+  # Scale by a power of two so the variance stays representable at both
+  # extremes without rounding away small differences between nearby endpoints.
+  magnitude <- max(abs(terminal_y), .Machine$double.xmin)
+  scale <- 2^min(floor(log2(magnitude)), .Machine$double.max.exp - 1L)
+  scaled_var <- stats::var(terminal_y / scale)
+  scaled_target <- se_target / scale
+  required <- if (scaled_var == 0) 0 else {
+    ceiling((scaled_var / scaled_target) * (safety_factor / scaled_target))
+  }
   num_walks <- as.integer(min(max_walks, max(pilot_walks, required)))
   if (num_walks > pilot_walks) {
+    if (".seed" %in% names(args)) {
+      args[".seed"] <- list(NULL)
+    }
     extra <- generate_batch(num_walks - pilot_walks)
     res <- dplyr::bind_rows(res, build_walks(extra, pilot_walks))
   }
@@ -174,7 +187,9 @@ adaptive_walk <- function(.walk_fn = random_normal_walk, .n = 100,
   cum_exprs <- list()
   for (col in dim_names) {
     cum_exprs[[paste0("cum_sum_", col)]] <- rlang::expr(!!initial_value + cumsum(!!rlang::sym(col)))
-    cum_exprs[[paste0("cum_prod_", col)]] <- rlang::expr(!!initial_value * cumprod(1 + !!rlang::sym(col)))
+    cum_exprs[[paste0("cum_prod_", col)]] <- if (initial_value == 0) 0 else {
+      rlang::expr(!!initial_value * cumprod(1 + !!rlang::sym(col)))
+    }
     cum_exprs[[paste0("cum_min_", col)]] <- rlang::expr(!!initial_value + cummin(!!rlang::sym(col)))
     cum_exprs[[paste0("cum_max_", col)]] <- rlang::expr(!!initial_value + cummax(!!rlang::sym(col)))
     cum_exprs[[paste0("cum_mean_", col)]] <- rlang::expr(!!initial_value + cmean(!!rlang::sym(col)))
@@ -201,6 +216,6 @@ adaptive_walk <- function(.walk_fn = random_normal_walk, .n = 100,
   attr(res, "fns") <- "adaptive_walk"
   attr(res, "source_fns") <- attr(pilot, "fns", exact = TRUE)
   attr(res, "adaptive_n_walks") <- num_walks
-  attr(res, "estimated_se") <- sqrt(pilot_var / num_walks)
+  attr(res, "estimated_se") <- scale * sqrt(scaled_var / num_walks)
   res
 }

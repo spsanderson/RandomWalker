@@ -18,8 +18,8 @@
 #' walk with the same parameters. Every row updates every axis. The first
 #' row contains the first step on each axis.
 #'
-#' @param .num_walks Positive integer number of independent walks. Default is 10.
-#' @param .n Positive integer number of steps per walk. Default is 200.
+#' @param .num_walks Positive integer number of independent walks. Default is 25.
+#' @param .n Positive integer number of steps per walk. Default is 100.
 #' @param .memory_prob Probability of copying the selected past step. A number
 #'   from 0 to 1. Default is 0.85.
 #' @param .initial_bias Probability that the first step is +1. A number
@@ -121,7 +121,9 @@ random_elephant_walk <- function(.num_walks = 25, .n = 100,
   cum_exprs <- list()
   for (col in dim_names) {
     cum_exprs[[paste0("cum_sum_", col)]] <- rlang::expr(!!initial_value + cumsum(!!rlang::sym(col)))
-    cum_exprs[[paste0("cum_prod_", col)]] <- rlang::expr(!!initial_value * cumprod(1 + !!rlang::sym(col)))
+    cum_exprs[[paste0("cum_prod_", col)]] <- if (initial_value == 0) 0 else {
+      rlang::expr(!!initial_value * cumprod(1 + !!rlang::sym(col)))
+    }
     cum_exprs[[paste0("cum_min_", col)]] <- rlang::expr(!!initial_value + cummin(!!rlang::sym(col)))
     cum_exprs[[paste0("cum_max_", col)]] <- rlang::expr(!!initial_value + cummax(!!rlang::sym(col)))
     cum_exprs[[paste0("cum_mean_", col)]] <- rlang::expr(!!initial_value + cmean(!!rlang::sym(col)))

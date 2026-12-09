@@ -81,3 +81,24 @@ expect_error(adaptive_walk(.initial_value = Inf), ".initial_value")
 expect_error(adaptive_walk(.num_walks = 3), ".num_walks")
 expect_error(adaptive_walk(.prior = 1:2, .pilot_walks = 2), ".prior")
 expect_error(adaptive_walk(function(...) data.frame(y = 1)), "walk_number")
+
+# A seed initializes one stream across the pilot and all additional walks.
+seeded <- adaptive_walk(random_displacement_walk, .seed = 42, .n = 8,
+                        .pilot_walks = 2, .max_walks = 4, .se_target = 0.001)
+after_batches <- .Random.seed
+direct <- random_displacement_walk(.num_walks = 4, .n = 8, .seed = 42)
+stopifnot(identical(seeded$y, direct$y),
+          identical(seeded$walk_number, direct$walk_number),
+          identical(after_batches, .Random.seed))
+
+# Endpoints +/-s have sample variance 2*s^2. The budget is ceil(1.2 * 8).
+opposite_endpoints <- function(.num_walks, .n, magnitude) {
+  data.frame(walk_number = seq_len(.num_walks), step_number = 1L,
+             y = rep_len(c(-magnitude, magnitude), .num_walks))
+}
+for (magnitude in c(1, 1e160, 1e-170, .Machine$double.xmax)) {
+  scaled <- adaptive_walk(opposite_endpoints, .n = 1, .pilot_walks = 2,
+                          .se_target = magnitude / 2, magnitude = magnitude)
+  stopifnot(attr(scaled, "adaptive_n_walks") == 10L,
+            isTRUE(all.equal(attr(scaled, "estimated_se") / magnitude, sqrt(2 / 10))))
+}

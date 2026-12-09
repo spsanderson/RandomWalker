@@ -32,7 +32,9 @@ finite numeric axes. All walks must have the same number of steps.}
 
 \item{...}{Named generator arguments, such as \code{.mu}, \code{.sd}, \code{.samp},
 \code{.dimensions} (1, 2, or 3), or \code{.initial_value}. The wrapper supplies
-\code{.num_walks} automatically.}
+\code{.num_walks} automatically. A supplied \code{.seed} initializes the pilot.
+The generator receives \code{.seed = NULL} for additional walks to continue
+the same random-number stream.}
 
 \item{.prior}{Optional finite numeric baseline shared across axes. Supply
 one value or a vector with one value per returned step.}

@@ -100,3 +100,9 @@ for (argument in names(invalid)) {
   )
 }
 stopifnot(identical(.Random.seed, seed_before))
+
+# A zero starting product stays zero even after 2^1024 would overflow.
+long_walk <- random_elephant_walk(1, 1100, .memory_prob = 1, .initial_bias = 1)
+wrapped <- adaptive_walk(random_elephant_walk, .n = 1100, .pilot_walks = 2,
+                         .memory_prob = 1, .initial_bias = 1)
+stopifnot(all(long_walk$cum_prod_y == 0), all(wrapped$cum_prod_y == 0))

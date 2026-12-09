@@ -14,9 +14,9 @@ random_elephant_walk(
 )
 }
 \arguments{
-\item{.num_walks}{Positive integer number of independent walks. Default is 10.}
+\item{.num_walks}{Positive integer number of independent walks. Default is 25.}
 
-\item{.n}{Positive integer number of steps per walk. Default is 200.}
+\item{.n}{Positive integer number of steps per walk. Default is 100.}
 
 \item{.memory_prob}{Probability of copying the selected past step. A number
 from 0 to 1. Default is 0.85.}
