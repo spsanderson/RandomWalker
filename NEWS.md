@@ -21,6 +21,9 @@ None
    or three dimensions (#326).
 5. Add `adaptive_walk()` to choose a walk count from pilot variance and
    calculate residuals against a supplied baseline (#325).
+6. Add `cointegrated_walk()` for walks with shared trends and AR(1) residuals,
+   and `add_event_gates()` for applying multiplicative events to existing walks
+   (#324).
 
 ## Minor Fixes and Improvements
 
