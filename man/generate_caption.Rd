@@ -36,6 +36,7 @@ generate_caption(attrs) # "50 steps, sd = 2.0."
 }
 \seealso{
 Other Utility Functions:
+\code{\link[=add_event_gates]{add_event_gates()}},
 \code{\link[=confidence_interval]{confidence_interval()}},
 \code{\link[=convert_snake_to_title_case]{convert_snake_to_title_case()}},
 \code{\link[=get_attributes]{get_attributes()}},

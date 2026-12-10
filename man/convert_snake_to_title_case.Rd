@@ -30,6 +30,7 @@ convert_snake_to_title_case("cumulative_sum") # "Cumulative Sum"
 }
 \seealso{
 Other Utility Functions:
+\code{\link[=add_event_gates]{add_event_gates()}},
 \code{\link[=confidence_interval]{confidence_interval()}},
 \code{\link[=generate_caption]{generate_caption()}},
 \code{\link[=get_attributes]{get_attributes()}},

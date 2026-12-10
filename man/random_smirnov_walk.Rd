@@ -84,6 +84,7 @@ random_smirnov_walk(.dimensions = 2) |>
 Other Generator Functions:
 \code{\link[=adaptive_walk]{adaptive_walk()}},
 \code{\link[=brownian_motion]{brownian_motion()}},
+\code{\link[=cointegrated_walk]{cointegrated_walk()}},
 \code{\link[=ctrw_renewal_walk]{ctrw_renewal_walk()}},
 \code{\link[=custom_walk]{custom_walk()}},
 \code{\link[=discrete_walk]{discrete_walk()}},
