@@ -70,6 +70,7 @@ summarize_walks(walks, cum_prod_x, walk_number)
 }
 \seealso{
 Other Generator Functions:
+\code{\link[=adaptive_walk]{adaptive_walk()}},
 \code{\link[=brownian_motion]{brownian_motion()}},
 \code{\link[=ctrw_renewal_walk]{ctrw_renewal_walk()}},
 \code{\link[=custom_walk]{custom_walk()}},
@@ -81,6 +82,7 @@ Other Generator Functions:
 \code{\link[=random_cauchy_walk]{random_cauchy_walk()}},
 \code{\link[=random_chisquared_walk]{random_chisquared_walk()}},
 \code{\link[=random_displacement_walk]{random_displacement_walk()}},
+\code{\link[=random_elephant_walk]{random_elephant_walk()}},
 \code{\link[=random_exponential_walk]{random_exponential_walk()}},
 \code{\link[=random_f_walk]{random_f_walk()}},
 \code{\link[=random_gamma_walk]{random_gamma_walk()}},
@@ -104,6 +106,7 @@ Other Discrete Distribution:
 \code{\link[=discrete_walk]{discrete_walk()}},
 \code{\link[=random_binomial_walk]{random_binomial_walk()}},
 \code{\link[=random_displacement_walk]{random_displacement_walk()}},
+\code{\link[=random_elephant_walk]{random_elephant_walk()}},
 \code{\link[=random_geometric_walk]{random_geometric_walk()}},
 \code{\link[=random_hypergeometric_walk]{random_hypergeometric_walk()}},
 \code{\link[=random_multinomial_walk]{random_multinomial_walk()}},

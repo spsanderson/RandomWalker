@@ -17,6 +17,10 @@ None
    waiting times and resets (#310).
 3. Add `calibrate_walk_correlation()` to compare walk-level correlation with a
    Brownian null distribution and report first-difference correlation (#309).
+4. Add `random_elephant_walk()` for memory-dependent random walks in one, two,
+   or three dimensions (#326).
+5. Add `adaptive_walk()` to choose a walk count from pilot variance and
+   calculate residuals against a supplied baseline (#325).
 
 ## Minor Fixes and Improvements
 

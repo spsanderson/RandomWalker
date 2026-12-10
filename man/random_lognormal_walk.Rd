@@ -81,6 +81,7 @@ random_lognormal_walk(.dimensions = 2) |>
 }
 \seealso{
 Other Generator Functions:
+\code{\link[=adaptive_walk]{adaptive_walk()}},
 \code{\link[=brownian_motion]{brownian_motion()}},
 \code{\link[=ctrw_renewal_walk]{ctrw_renewal_walk()}},
 \code{\link[=custom_walk]{custom_walk()}},
@@ -93,6 +94,7 @@ Other Generator Functions:
 \code{\link[=random_chiral_walk]{random_chiral_walk()}},
 \code{\link[=random_chisquared_walk]{random_chisquared_walk()}},
 \code{\link[=random_displacement_walk]{random_displacement_walk()}},
+\code{\link[=random_elephant_walk]{random_elephant_walk()}},
 \code{\link[=random_exponential_walk]{random_exponential_walk()}},
 \code{\link[=random_f_walk]{random_f_walk()}},
 \code{\link[=random_gamma_walk]{random_gamma_walk()}},

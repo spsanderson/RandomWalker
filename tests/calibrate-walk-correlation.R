@@ -186,3 +186,61 @@ fails(calibrate(a, other, "invalid"), "arg")
 fails(calibrate(a, structure(other, n = NA_real_)), ".data_y")
 fails(calibrate(structure(a, replace = NA), other), ".data_x")
 fails(calibrate(a, structure(other, samp_size = 12)), ".data_y")
+
+# Warn once when either input is an Elephant walk, without changing results.
+elephant <- random_elephant_walk(1, 24, .memory_prob = 1, .initial_bias = 1)
+warning_text <- paste("Brownian calibration is not appropriate for Elephant walks;",
+                      "its p-values can be too small even when the walks are independent.")
+check_elephant_warning <- function(left, right, model = "auto", expected = TRUE) {
+  warnings <- character()
+  result <- withCallingHandlers(
+    suppressMessages(calibrate(left, right, model)),
+    warning = function(w) {
+      warnings <<- c(warnings, conditionMessage(w))
+      invokeRestart("muffleWarning")
+    }
+  )
+  stopifnot(identical(warnings, if (expected) warning_text else character()))
+  result
+}
+
+untagged <- elephant
+attr(untagged, "fns") <- NULL
+stopifnot(
+  identical(check_elephant_warning(elephant, plain),
+            calibrate(untagged, plain, "brownian")),
+  identical(check_elephant_warning(plain, elephant),
+            calibrate(plain, untagged, "brownian")),
+  identical(check_elephant_warning(elephant, elephant, "brownian"),
+            calibrate(untagged, untagged, "brownian")),
+  identical(check_elephant_warning(plain, plain, expected = FALSE),
+            calibrate(plain, plain))
+)
+fails(calibrate(elephant, plain, "resampled"), ".data_x")
+
+# The adaptive wrapper preserves the source generator for the same warning.
+wrapped_elephants <- adaptive_walk(
+  random_elephant_walk, .n = 24, .pilot_walks = 2, .max_walks = 2,
+  .memory_prob = 1, .initial_bias = 1
+)
+wrapped_normal_walks <- adaptive_walk(
+  random_normal_walk, .n = 24, .pilot_walks = 2, .max_walks = 2,
+  .samp = FALSE
+)
+wrapped <- wrapped_elephants[seq_len(24), ]
+wrapped_normal <- wrapped_normal_walks[seq_len(24), ]
+
+stopifnot(
+  identical(attr(wrapped, "fns"), "adaptive_walk"),
+  isTRUE(all.equal(wrapped$cum_sum_y, elephant$cum_sum_y)),
+  identical(check_elephant_warning(wrapped, plain),
+            calibrate(untagged, plain, "brownian")),
+  identical(check_elephant_warning(plain, wrapped),
+            calibrate(plain, untagged, "brownian")),
+  identical(check_elephant_warning(wrapped, elephant, "brownian"),
+            calibrate(untagged, untagged, "brownian")),
+  identical(check_elephant_warning(wrapped_normal, plain, expected = FALSE),
+            calibrate(wrapped_normal, plain)),
+  identical(attr(wrapped, "source_fns"), "random_elephant_walk"),
+  identical(attr(wrapped_normal, "source_fns"), "random_normal_walk")
+)
