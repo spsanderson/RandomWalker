@@ -24,6 +24,10 @@ None
 6. Add `cointegrated_walk()` for walks with shared trends and AR(1) residuals,
    and `add_event_gates()` for applying multiplicative events to existing walks
    (#324).
+7. Add `self_interacting_walk()` for walks with visit-dependent moves and
+   `record_age_stats()` to summarize the time between upper records (#334).
+8. Add `coupled_sde_walk()` for fine and coarse state-dependent diffusion
+   paths driven by shared Brownian increments (#335).
 
 ## Minor Fixes and Improvements
 
