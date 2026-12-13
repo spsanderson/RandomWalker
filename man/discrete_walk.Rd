@@ -79,6 +79,7 @@ Other Generator Functions:
 \code{\link[=adaptive_walk]{adaptive_walk()}},
 \code{\link[=brownian_motion]{brownian_motion()}},
 \code{\link[=cointegrated_walk]{cointegrated_walk()}},
+\code{\link[=coupled_sde_walk]{coupled_sde_walk()}},
 \code{\link[=ctrw_renewal_walk]{ctrw_renewal_walk()}},
 \code{\link[=custom_walk]{custom_walk()}},
 \code{\link[=double_pendulum_walk]{double_pendulum_walk()}},
@@ -108,7 +109,6 @@ Other Generator Functions:
 \code{\link[=random_weibull_walk]{random_weibull_walk()}},
 \code{\link[=random_wilcox_walk]{random_wilcox_walk()}},
 \code{\link[=random_wilcoxon_sr_walk]{random_wilcoxon_sr_walk()}},
-\code{\link[=sde_walk]{sde_walk()}},
 \code{\link[=self_interacting_walk]{self_interacting_walk()}}
 
 Other Discrete Distribution:
