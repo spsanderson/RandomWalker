@@ -15,8 +15,9 @@ numeric vectors, with unique step numbers within each walk.}
 An ungrouped tibble with one row per observed \code{walk_number},
 \code{n_records} (the number of completed record ages), \code{mean_record_age},
 and \code{lag1_age_cor}. When no ages are completed, \code{n_records} is zero and
-the mean is \code{NA}. The correlation is \code{NA} when there are fewer than
-three ages or when either lagged series is constant.
+the mean is \code{NA}. A mean beyond the numeric range is \code{Inf}. The
+correlation is \code{NA} when there are fewer than three ages or when
+either lagged series is constant.
 }
 \description{
 Measure the elapsed time between successive upper records in each walk and

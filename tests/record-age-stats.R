@@ -21,6 +21,29 @@ stopifnot(
   isTRUE(all.equal(ages$lag1_age_cor, stats::cor(c(2, 4, 3), c(4, 3, 5))))
 )
 
+# Changing time units scales the mean age and preserves the correlation.
+for (time_scale in c(1e-200, 1e200)) {
+  rescaled <- path
+  rescaled$step_number <- path$step_number * time_scale
+  result <- record_age_stats(rescaled)
+  stopifnot(
+    identical(result$n_records, ages$n_records),
+    isTRUE(all.equal(result$mean_record_age / time_scale, ages$mean_record_age)),
+    isTRUE(all.equal(result$lag1_age_cor, ages$lag1_age_cor))
+  )
+}
+
+# One age can exceed the double range while the mean is still representable.
+limit <- .Machine$double.xmax
+wide <- data.frame(walk_number = 1, step_number = limit * c(-1, 0.25, 0.5, 1),
+                   y = 1:4)
+wide_ages <- record_age_stats(wide)
+stopifnot(identical(wide_ages$n_records, 3L),
+          isTRUE(all.equal(wide_ages$mean_record_age / limit, 2 / 3)),
+          isTRUE(all.equal(wide_ages$lag1_age_cor, -1)))
+widest <- wide[c(1, 4), ]
+stopifnot(identical(record_age_stats(widest)$mean_record_age, Inf))
+
 # Walks with no ages, too few ages, or constant lagged ages stay in the result.
 short_paths <- data.frame(
   walk_number = factor(rep(2:6, c(3, 3, 4, 5, 6))),

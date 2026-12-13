@@ -21,8 +21,9 @@
 #' @return An ungrouped tibble with one row per observed `walk_number`,
 #'   `n_records` (the number of completed record ages), `mean_record_age`,
 #'   and `lag1_age_cor`. When no ages are completed, `n_records` is zero and
-#'   the mean is `NA`. The correlation is `NA` when there are fewer than
-#'   three ages or when either lagged series is constant.
+#'   the mean is `NA`. A mean beyond the numeric range is `Inf`. The
+#'   correlation is `NA` when there are fewer than three ages or when
+#'   either lagged series is constant.
 #'
 #' @references
 #' Brémont, J., Voituriez, R., & Bénichou, O. (2026).
@@ -63,27 +64,40 @@ record_age_stats <- function(.data) {
     dplyr::ungroup() |>
     dplyr::arrange(.data$step_number) |>
     dplyr::group_by(.data$walk_number) |>
-    dplyr::summarise(
-      record_ages = list({
-        records <- c(TRUE, diff(cummax(as.double(.data$y))) > 0)
-        diff(as.double(.data$step_number[records]))
-      }),
-      .groups = "drop"
-    ) |>
-    dplyr::transmute(
-      walk_number = .data$walk_number,
-      n_records = lengths(.data$record_ages),
-      mean_record_age = purrr::map_dbl(.data$record_ages, function(ages) {
-        if (length(ages) == 0L) NA_real_ else mean(ages)
-      }),
-      lag1_age_cor = purrr::map_dbl(.data$record_ages, function(ages) {
-        previous <- ages[-length(ages)]
-        following <- ages[-1L]
-        if (length(ages) < 3L || !any(previous != previous[1L]) ||
-            !any(following != following[1L])) {
-          return(NA_real_)
-        }
-        stats::cor(previous, following)
-      })
-    )
+    dplyr::summarise({
+      records <- c(TRUE, diff(cummax(as.double(.data$y))) > 0)
+      record_steps <- as.double(.data$step_number[records])
+      ages <- diff(record_steps)
+      age_scale <- 1
+      if (any(is.infinite(ages))) {
+        # Half-scale differences fit even across the full finite double range.
+        age_scale <- 2
+        ages <- diff(record_steps / age_scale)
+      }
+
+      dplyr::tibble(
+        n_records = length(ages),
+        mean_record_age = if (length(ages) == 0L) NA_real_ else mean(ages) * age_scale,
+        lag1_age_cor = lag1_record_age_cor(ages)
+      )
+    }, .groups = "drop")
+}
+
+lag1_record_age_cor <- function(ages) {
+  if (length(ages) < 3L) {
+    return(NA_real_)
+  }
+  previous <- ages[-length(ages)]
+  following <- ages[-1L]
+
+  # Center before scaling to preserve small differences between similar ages.
+  previous <- previous - min(previous)
+  following <- following - min(following)
+  previous_range <- max(previous)
+  following_range <- max(following)
+  if (previous_range == 0 || following_range == 0) {
+    return(NA_real_)
+  }
+
+  stats::cor(previous / previous_range, following / following_range)
 }
