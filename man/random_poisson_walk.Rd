@@ -120,7 +120,8 @@ Other Generator Functions:
 \code{\link[=random_uniform_walk]{random_uniform_walk()}},
 \code{\link[=random_weibull_walk]{random_weibull_walk()}},
 \code{\link[=random_wilcox_walk]{random_wilcox_walk()}},
-\code{\link[=random_wilcoxon_sr_walk]{random_wilcoxon_sr_walk()}}
+\code{\link[=random_wilcoxon_sr_walk]{random_wilcoxon_sr_walk()}},
+\code{\link[=self_interacting_walk]{self_interacting_walk()}}
 
 Other Discrete Distribution:
 \code{\link[=discrete_walk]{discrete_walk()}},
@@ -134,7 +135,8 @@ Other Discrete Distribution:
 \code{\link[=random_negbinomial_walk]{random_negbinomial_walk()}},
 \code{\link[=random_smirnov_walk]{random_smirnov_walk()}},
 \code{\link[=random_wilcox_walk]{random_wilcox_walk()}},
-\code{\link[=random_wilcoxon_sr_walk]{random_wilcoxon_sr_walk()}}
+\code{\link[=random_wilcoxon_sr_walk]{random_wilcoxon_sr_walk()}},
+\code{\link[=self_interacting_walk]{self_interacting_walk()}}
 }
 \author{
 Steven P. Sanderson II, MPH
