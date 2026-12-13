@@ -121,6 +121,7 @@ Other Generator Functions:
 \code{\link[=random_uniform_walk]{random_uniform_walk()}},
 \code{\link[=random_wilcox_walk]{random_wilcox_walk()}},
 \code{\link[=random_wilcoxon_sr_walk]{random_wilcoxon_sr_walk()}},
+\code{\link[=sde_walk]{sde_walk()}},
 \code{\link[=self_interacting_walk]{self_interacting_walk()}}
 
 Other Continuous Distribution:
@@ -140,7 +141,8 @@ Other Continuous Distribution:
 \code{\link[=random_normal_drift_walk]{random_normal_drift_walk()}},
 \code{\link[=random_normal_walk]{random_normal_walk()}},
 \code{\link[=random_t_walk]{random_t_walk()}},
-\code{\link[=random_uniform_walk]{random_uniform_walk()}}
+\code{\link[=random_uniform_walk]{random_uniform_walk()}},
+\code{\link[=sde_walk]{sde_walk()}}
 }
 \author{
 Steven P. Sanderson II, MPH
