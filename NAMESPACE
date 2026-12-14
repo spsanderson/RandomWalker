@@ -2,6 +2,7 @@
 
 export(adaptive_walk)
 export(add_event_gates)
+export(alternating_levy_walk)
 export(animate_double_pendulum)
 export(brownian_motion)
 export(calibrate_walk_correlation)

@@ -78,6 +78,7 @@ head(walks)
 }
 \seealso{
 Other Generator Functions:
+\code{\link[=alternating_levy_walk]{alternating_levy_walk()}},
 \code{\link[=brownian_motion]{brownian_motion()}},
 \code{\link[=cointegrated_walk]{cointegrated_walk()}},
 \code{\link[=coupled_sde_walk]{coupled_sde_walk()}},

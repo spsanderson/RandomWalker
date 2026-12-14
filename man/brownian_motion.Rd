@@ -77,6 +77,7 @@ brownian_motion(.dimensions = 3) |>
 \seealso{
 Other Generator Functions:
 \code{\link[=adaptive_walk]{adaptive_walk()}},
+\code{\link[=alternating_levy_walk]{alternating_levy_walk()}},
 \code{\link[=cointegrated_walk]{cointegrated_walk()}},
 \code{\link[=coupled_sde_walk]{coupled_sde_walk()}},
 \code{\link[=ctrw_renewal_walk]{ctrw_renewal_walk()}},
@@ -112,6 +113,7 @@ Other Generator Functions:
 \code{\link[=self_interacting_walk]{self_interacting_walk()}}
 
 Other Continuous Distribution:
+\code{\link[=alternating_levy_walk]{alternating_levy_walk()}},
 \code{\link[=cointegrated_walk]{cointegrated_walk()}},
 \code{\link[=coupled_sde_walk]{coupled_sde_walk()}},
 \code{\link[=ctrw_renewal_walk]{ctrw_renewal_walk()}},

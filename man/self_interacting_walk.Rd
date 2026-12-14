@@ -75,6 +75,7 @@ Physical Review Letters, 137, 237102. \doi{10.1103/mrkp-r8dk}
 
 Other Generator Functions:
 \code{\link[=adaptive_walk]{adaptive_walk()}},
+\code{\link[=alternating_levy_walk]{alternating_levy_walk()}},
 \code{\link[=brownian_motion]{brownian_motion()}},
 \code{\link[=cointegrated_walk]{cointegrated_walk()}},
 \code{\link[=coupled_sde_walk]{coupled_sde_walk()}},

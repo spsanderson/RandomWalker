@@ -28,6 +28,8 @@ None
    `record_age_stats()` to summarize the time between upper records (#334).
 8. Add `coupled_sde_walk()` for fine and coarse state-dependent diffusion
    paths driven by shared Brownian increments (#335).
+9. Add `alternating_levy_walk()` for two-regime Pareto steps with optional
+   first-exit tracking in a finite domain (#336).
 
 ## Minor Fixes and Improvements
 
