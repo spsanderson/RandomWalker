@@ -28,8 +28,8 @@
 #' @param .dimensions Number of output dimensions (1, 2, or 3). Default is 1.
 #'
 #' @return A tibble with factor column `walk_number` and integer column
-#'   `step_number`. Displacements are in `y` for one dimension, `x` and
-#'   `y` for two dimensions, and `x`, `y`, and `z` for three dimensions.
+#'   `step_number`. Displacements are in `y` (1D), `x` and `y` (2D), or
+#'   `x`, `y`, and `z` (3D) according to `.dimensions`.
 #'   Each axis includes cumulative sum, product, minimum, maximum, and mean
 #'   columns with the same names and formulas as [random_beta_walk()] with
 #'   an initial value of zero. Attributes include the generator parameters,

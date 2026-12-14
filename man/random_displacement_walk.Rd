@@ -30,9 +30,8 @@ random_displacement_walk(
 A tibble with columns depending on the number of dimensions:
 \itemize{
 \item \code{step_number}: Step index.
-\item \code{y}: If \code{.dimensions = 1}, the value of the walk at each step.
-\item \code{x}, \code{y}: If \code{.dimensions = 2}, the values of the walk in two dimensions.
-\item \code{x}, \code{y}, \code{z}: If \code{.dimensions = 3}, the values of the walk in three dimensions.
+\item The walk values at each step are in \code{y} (1D), \code{x} and \code{y} (2D),
+or \code{x}, \code{y}, and \code{z} (3D) according to \code{.dimensions}.
 }
 
 The tibble includes attributes for the function parameters.

@@ -33,8 +33,8 @@
 #'   prototype. Supply only one of these arguments. Default is `NULL`.
 #'
 #' @return An ungrouped tibble with a factor `walk_number`, an integer
-#'   `step_number`, and the generated positions in `y`, `x` and `y`, or
-#'   `x`, `y`, and `z` according to `.dimensions`.
+#'   `step_number`, and the generated positions in `y` (1D), `x` and `y` (2D), or
+#'   `x`, `y`, and `z` (3D) according to `.dimensions`.
 #'
 #'   Each walk has five cumulative statistics per axis. For example,
 #'   `cum_sum_y`, `cum_min_y`, `cum_max_y`, and `cum_mean_y` add `.initial_value`

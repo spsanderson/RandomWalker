@@ -37,8 +37,8 @@ finite number. Default is \code{function(x) 0.2 * sqrt(pmax(x, 1e-6))}.}
 \value{
 An ungrouped tibble with a factor \code{walk_number}, an integer
 \code{step_number} and \code{.n_coarse + 1} rows for each pair. The aligned fine
-positions are in \code{y}, \code{x} and \code{y}, or \code{x}, \code{y}, and \code{z}, depending on
-\code{.dimensions}.
+positions are in \code{y} (1D), \code{x} and \code{y} (2D), or \code{x}, \code{y}, and \code{z} (3D)
+according to \code{.dimensions}.
 
 Columns ending in \verb{_coarse} give the coarse positions. In one dimension,
 \code{ml_diff} gives the fine-minus-coarse difference. In two or three

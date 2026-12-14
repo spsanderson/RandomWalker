@@ -47,8 +47,8 @@ by every walk and axis. A supplied trend is used as given. Default is
 }
 \value{
 An ungrouped tibble with a factor \code{walk_number}, an integer
-\code{step_number}, and the generated axis values in \code{y}, \code{x} and \code{y}, or
-\code{x}, \code{y}, and \code{z}, depending on the number of dimensions. The shared
+\code{step_number}, and the generated axis values in \code{y} (1D), \code{x} and \code{y} (2D),
+or \code{x}, \code{y}, and \code{z} (3D) according to \code{.dimensions}. The shared
 baseline is in \code{trend}, the event flag is in \code{event_gate}, and the
 stationary components are in \code{residual_x}, \code{residual_y}, or \code{residual_z}
 for the axes present.

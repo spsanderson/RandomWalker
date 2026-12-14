@@ -46,8 +46,8 @@
 #'   `NULL`, which generates the trend from `.initial_value` and `.trend_sd`.
 #'
 #' @return An ungrouped tibble with a factor `walk_number`, an integer
-#'   `step_number`, and the generated axis values in `y`, `x` and `y`, or
-#'   `x`, `y`, and `z`, depending on the number of dimensions. The shared
+#'   `step_number`, and the generated axis values in `y` (1D), `x` and `y` (2D),
+#'   or `x`, `y`, and `z` (3D) according to `.dimensions`. The shared
 #'   baseline is in `trend`, the event flag is in `event_gate`, and the
 #'   stationary components are in `residual_x`, `residual_y`, or `residual_z`
 #'   for the axes present.

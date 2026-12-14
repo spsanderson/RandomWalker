@@ -47,7 +47,8 @@
 #'   \itemize{
 #'     \item `walk_number`: Factor representing the walk number.
 #'     \item `step_number`: Step index.
-#'     \item `value`: Value of the walk at each step.
+#'     \item The walk values at each step are in `y` (1D), `x` and `y` (2D),
+#'       or `x`, `y`, and `z` (3D) according to `.dimensions`.
 #'     \item Cumulative statistics: cum_sum, cum_prod, cum_min, cum_max, cum_mean.
 #'   }
 #'

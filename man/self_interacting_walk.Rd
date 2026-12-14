@@ -33,8 +33,8 @@ prototype. Supply only one of these arguments. Default is \code{NULL}.}
 }
 \value{
 An ungrouped tibble with a factor \code{walk_number}, an integer
-\code{step_number}, and the generated positions in \code{y}, \code{x} and \code{y}, or
-\code{x}, \code{y}, and \code{z} according to \code{.dimensions}.
+\code{step_number}, and the generated positions in \code{y} (1D), \code{x} and \code{y} (2D), or
+\code{x}, \code{y}, and \code{z} (3D) according to \code{.dimensions}.
 
 Each walk has five cumulative statistics per axis. For example,
 \code{cum_sum_y}, \code{cum_min_y}, \code{cum_max_y}, and \code{cum_mean_y} add \code{.initial_value}

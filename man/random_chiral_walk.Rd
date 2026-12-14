@@ -41,8 +41,8 @@ and choosing a turn uniformly. At least one weight must be positive.}
 }
 \value{
 A tibble with factor column \code{walk_number} and integer column
-\code{step_number}. Displacements are in \code{y} for one dimension, \code{x} and
-\code{y} for two dimensions, and \code{x}, \code{y}, and \code{z} for three dimensions.
+\code{step_number}. Displacements are in \code{y} (1D), \code{x} and \code{y} (2D), or
+\code{x}, \code{y}, and \code{z} (3D) according to \code{.dimensions}.
 Each axis includes cumulative sum, product, minimum, maximum, and mean
 columns with the same names and formulas as \code{\link[=random_beta_walk]{random_beta_walk()}} with
 an initial value of zero. Attributes include the generator parameters,

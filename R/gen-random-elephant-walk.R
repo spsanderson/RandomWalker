@@ -28,8 +28,8 @@
 #' @param .dimensions Number of dimensions (1, 2, or 3). Default is 1.
 #'
 #' @return An ungrouped tibble with a factor `walk_number` and an integer
-#'   `step_number`. The axis columns contain steps of +1 or -1. These columns
-#'   are `y` in one dimension, `x` and `y` in two, and `x`, `y`, and `z` in three.
+#'   `step_number`. Steps of +1 or -1 are in `y` (1D), `x` and `y` (2D), or
+#'   `x`, `y`, and `z` (3D) according to `.dimensions`.
 #'
 #'   Each axis has five cumulative statistics per walk. For example, on the
 #'   y-axis, `cum_sum_y` gives the position. It adds `.initial_value` to the
