@@ -91,6 +91,7 @@ random_wilcoxon_sr_walk(.dimensions = 3) |>
 \seealso{
 Other Generator Functions:
 \code{\link[=adaptive_walk]{adaptive_walk()}},
+\code{\link[=alternating_levy_walk]{alternating_levy_walk()}},
 \code{\link[=brownian_motion]{brownian_motion()}},
 \code{\link[=cointegrated_walk]{cointegrated_walk()}},
 \code{\link[=coupled_sde_walk]{coupled_sde_walk()}},

@@ -68,6 +68,7 @@ visualize_walks(walks, .pluck = "y")
 \seealso{
 Other Generator Functions:
 \code{\link[=adaptive_walk]{adaptive_walk()}},
+\code{\link[=alternating_levy_walk]{alternating_levy_walk()}},
 \code{\link[=brownian_motion]{brownian_motion()}},
 \code{\link[=cointegrated_walk]{cointegrated_walk()}},
 \code{\link[=coupled_sde_walk]{coupled_sde_walk()}},
@@ -103,6 +104,7 @@ Other Generator Functions:
 \code{\link[=self_interacting_walk]{self_interacting_walk()}}
 
 Other Continuous Distribution:
+\code{\link[=alternating_levy_walk]{alternating_levy_walk()}},
 \code{\link[=brownian_motion]{brownian_motion()}},
 \code{\link[=cointegrated_walk]{cointegrated_walk()}},
 \code{\link[=coupled_sde_walk]{coupled_sde_walk()}},
