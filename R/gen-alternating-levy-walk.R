@@ -19,6 +19,7 @@
 #' regimes studied by Nunes, López, and Passerat de Silans (2026).
 #'
 #' The domain, when supplied, uses the same closed interval on each axis.
+#' `.initial_value` must lie within that interval, including its endpoints.
 #' An exit occurs at the first simulated step whose cumulative position is
 #' below the lower bound or above the upper bound on any axis. All simulated
 #' steps are returned, including those after the first exit.
@@ -43,12 +44,14 @@
 #'   and the signed displacements in `y` (1D), `x` and `y` (2D), or `x`, `y`,
 #'   and `z` (3D) according to `.dimensions`.
 #'
-#'   Each axis has cumulative statistics by walk. For example, `cum_sum_y`,
+#'   Each axis has cumulative statistics by walk. For example, `cum_sum_y`
+#'   starts at `.initial_value` and adds each displacement in `y`. The columns
 #'   `cum_min_y`, `cum_max_y`, and `cum_mean_y` add `.initial_value` to the
-#'   running sum, minimum, maximum, and mean of `y`. The product `cum_prod_y`
-#'   is `.initial_value * cumprod(1 + y)` and stays zero when `.initial_value`
-#'   is zero. With `.domain_bounds`, `first_exit_step` repeats the first exit
-#'   index on each row of the walk, or `NA_integer_` when the walk stays inside.
+#'   running minimum, maximum, and mean of `y`. The product `cum_prod_y` starts
+#'   at `.initial_value` and multiplies by `1 + y` at each step. It stays zero
+#'   when `.initial_value` is zero. With `.domain_bounds`, `first_exit_step`
+#'   repeats the first exit index on each row of the walk, or `NA_integer_`
+#'   when the walk stays inside.
 #'
 #' @references
 #' Nunes, I. C., López, J. P., & Passerat de Silans, T. (2026).
@@ -112,10 +115,15 @@ alternating_levy_walk <- function(.num_walks = 25, .n = 100, .alpha_base = 1.8,
   if (!is.numeric(.dimensions) || length(.dimensions) != 1L || !.dimensions %in% 1:3) {
     rlang::abort(".dimensions must be 1, 2, or 3.")
   }
-  if (!is.null(.domain_bounds) && (!is.numeric(.domain_bounds) ||
-      !is.null(dim(.domain_bounds)) || length(.domain_bounds) != 2L ||
-      any(!is.finite(.domain_bounds)) || .domain_bounds[1L] >= .domain_bounds[2L])) {
-    rlang::abort(".domain_bounds must be NULL or two finite bounds in increasing order.")
+  if (!is.null(.domain_bounds)) {
+    if (!is.numeric(.domain_bounds) || !is.null(dim(.domain_bounds)) ||
+        length(.domain_bounds) != 2L || any(!is.finite(.domain_bounds)) ||
+        .domain_bounds[1L] >= .domain_bounds[2L]) {
+      rlang::abort(".domain_bounds must be NULL or two finite bounds in increasing order.")
+    }
+    if (.initial_value < .domain_bounds[1L] || .initial_value > .domain_bounds[2L]) {
+      rlang::abort(".initial_value must lie within .domain_bounds.")
+    }
   }
 
   # Convert inputs to appropriate types
@@ -158,9 +166,9 @@ alternating_levy_walk <- function(.num_walks = 25, .n = 100, .alpha_base = 1.8,
   cum_exprs <- list()
   for (col in dim_names) {
     axis <- rlang::sym(col)
-    cum_exprs[[paste0("cum_sum_", col)]] <- rlang::expr(!!initial_value + cumsum(!!axis))
+    cum_exprs[[paste0("cum_sum_", col)]] <- rlang::expr(cumsum(c(!!initial_value, !!axis))[-1L])
     cum_exprs[[paste0("cum_prod_", col)]] <- if (initial_value == 0) 0 else {
-      rlang::expr(!!initial_value * cumprod(1 + !!axis))
+      rlang::expr(cumprod(c(!!initial_value, 1 + !!axis))[-1L])
     }
     cum_exprs[[paste0("cum_min_", col)]] <- rlang::expr(!!initial_value + cummin(!!axis))
     cum_exprs[[paste0("cum_max_", col)]] <- rlang::expr(!!initial_value + cummax(!!axis))

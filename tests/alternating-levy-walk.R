@@ -58,6 +58,14 @@ stopifnot(is.infinite(cumprod(1 + large$x)[2]),
           identical(large$cum_prod_x, numeric(5)),
           identical(large$cum_prod_y, numeric(5)))
 
+# A small nonzero starting value can keep the running product representable.
+set.seed(336)
+scaled_product <- alternating_levy_walk(1, 2, .scale = 1e200, .initial_value = 1e-200)
+first_product <- 1e-200 * (1 + scaled_product$y[1])
+expected_products <- c(first_product, first_product * (1 + scaled_product$y[2]))
+stopifnot(is.infinite(cumprod(1 + scaled_product$y)[2]),
+          isTRUE(all.equal(scaled_product$cum_prod_y, expected_products)))
+
 # Consecutive batches consume exactly the same random stream as one call.
 for (dimensions in 1:3) {
   generate <- function(n) {
@@ -93,12 +101,38 @@ for (walk_id in 1:4) {
   stopifnot(identical(walk$first_exit_step, rep(outside[1], 10)))
 }
 
+# The displacements can overflow a zero-based sum even while the path stays inside.
+set.seed(16)
+large_path <- alternating_levy_walk(1, 2, .scale = 8e307, .initial_value = 1.6e308,
+                                   .domain_bounds = c(-1.6e308, 1.6e308))
+expected_positions <- (1.6 + cumsum(large_path$y / 1e308)) * 1e308
+stopifnot(is.infinite(cumsum(large_path$y)[2]),
+          isTRUE(all.equal(large_path$cum_sum_y, expected_positions)),
+          identical(large_path$first_exit_step, rep(NA_integer_, 2)))
+
 # Positions exactly on either boundary are inside the domain.
 set.seed(336)
 edge <- alternating_levy_walk(2, 1)$y
 set.seed(336)
 on_boundary <- alternating_levy_walk(2, 1, .domain_bounds = range(c(0, edge)))
 stopifnot(identical(on_boundary$first_exit_step, rep(NA_integer_, 2)))
+
+# Exit tracking requires the walk to start inside or on the closed interval.
+set.seed(1)
+rng_before <- .Random.seed
+for (initial_value in c(-2, 2)) {
+  error <- tryCatch(alternating_levy_walk(1, 1, .initial_value = initial_value,
+                                         .domain_bounds = c(-1, 1)), error = identity)
+  stopifnot(inherits(error, "error"),
+            grepl(".initial_value must lie within .domain_bounds", conditionMessage(error),
+                  fixed = TRUE),
+            identical(.Random.seed, rng_before))
+}
+for (initial_value in c(-1, 1)) {
+  edge_walk <- alternating_levy_walk(1, 1, .initial_value = initial_value,
+                                    .domain_bounds = c(-1, 1))
+  stopifnot(nrow(edge_walk) == 1L)
+}
 
 # Invalid parameters fail before any random draws.
 invalid <- list(

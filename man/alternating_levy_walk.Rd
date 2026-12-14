@@ -46,12 +46,14 @@ An ungrouped tibble with factor \code{walk_number}, integer \code{step_number},
 and the signed displacements in \code{y} (1D), \code{x} and \code{y} (2D), or \code{x}, \code{y},
 and \code{z} (3D) according to \code{.dimensions}.
 
-Each axis has cumulative statistics by walk. For example, \code{cum_sum_y},
+Each axis has cumulative statistics by walk. For example, \code{cum_sum_y}
+starts at \code{.initial_value} and adds each displacement in \code{y}. The columns
 \code{cum_min_y}, \code{cum_max_y}, and \code{cum_mean_y} add \code{.initial_value} to the
-running sum, minimum, maximum, and mean of \code{y}. The product \code{cum_prod_y}
-is \code{.initial_value * cumprod(1 + y)} and stays zero when \code{.initial_value}
-is zero. With \code{.domain_bounds}, \code{first_exit_step} repeats the first exit
-index on each row of the walk, or \code{NA_integer_} when the walk stays inside.
+running minimum, maximum, and mean of \code{y}. The product \code{cum_prod_y} starts
+at \code{.initial_value} and multiplies by \code{1 + y} at each step. It stays zero
+when \code{.initial_value} is zero. With \code{.domain_bounds}, \code{first_exit_step}
+repeats the first exit index on each row of the walk, or \code{NA_integer_}
+when the walk stays inside.
 }
 \description{
 Simulate Lévy flights that can switch between two Pareto step-length
@@ -68,6 +70,7 @@ for comparison. This two-Pareto model approximates the two step-length
 regimes studied by Nunes, López, and Passerat de Silans (2026).
 
 The domain, when supplied, uses the same closed interval on each axis.
+\code{.initial_value} must lie within that interval, including its endpoints.
 An exit occurs at the first simulated step whose cumulative position is
 below the lower bound or above the upper bound on any axis. All simulated
 steps are returned, including those after the first exit.
