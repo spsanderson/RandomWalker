@@ -41,8 +41,9 @@ one value or a vector with one value per returned step.}
 }
 \value{
 An ungrouped tibble with factor \code{walk_number}, integer \code{step_number},
-and generated axes (\code{y}, \code{x} and \code{y}, or \code{x}, \code{y} and \code{z}). Each axis has
-running sum, product, minimum, maximum and mean columns. The initial
+and generated axes \code{y} (1D), \code{x} and \code{y} (2D), or \code{x}, \code{y}, and \code{z} (3D)
+according to \code{.dimensions}. Each axis has running sum, product, minimum,
+maximum and mean columns. The initial
 value offsets the sum, minimum, maximum and mean and multiplies the
 running product of one plus the axis value. With a prior, each axis
 also has a residual column such as \code{residual_y}. Attributes

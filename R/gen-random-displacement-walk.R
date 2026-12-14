@@ -20,9 +20,8 @@
 #' @return A tibble with columns depending on the number of dimensions:
 #'   \itemize{
 #'     \item `step_number`: Step index.
-#'     \item `y`: If `.dimensions = 1`, the value of the walk at each step.
-#'     \item `x`, `y`: If `.dimensions = 2`, the values of the walk in two dimensions.
-#'     \item `x`, `y`, `z`: If `.dimensions = 3`, the values of the walk in three dimensions.
+#'     \item The walk values at each step are in `y` (1D), `x` and `y` (2D),
+#'       or `x`, `y`, and `z` (3D) according to `.dimensions`.
 #'   }
 #'
 #' The tibble includes attributes for the function parameters.

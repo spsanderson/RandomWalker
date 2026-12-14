@@ -30,8 +30,8 @@ from 0 to 1. Default is 0.5.}
 }
 \value{
 An ungrouped tibble with a factor \code{walk_number} and an integer
-\code{step_number}. The axis columns contain steps of +1 or -1. These columns
-are \code{y} in one dimension, \code{x} and \code{y} in two, and \code{x}, \code{y}, and \code{z} in three.
+\code{step_number}. Steps of +1 or -1 are in \code{y} (1D), \code{x} and \code{y} (2D), or
+\code{x}, \code{y}, and \code{z} (3D) according to \code{.dimensions}.
 
 Each axis has five cumulative statistics per walk. For example, on the
 y-axis, \code{cum_sum_y} gives the position. It adds \code{.initial_value} to the

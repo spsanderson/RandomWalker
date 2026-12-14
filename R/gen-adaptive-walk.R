@@ -39,8 +39,9 @@
 #'   one value or a vector with one value per returned step.
 #'
 #' @return An ungrouped tibble with factor `walk_number`, integer `step_number`,
-#'   and generated axes (`y`, `x` and `y`, or `x`, `y` and `z`). Each axis has
-#'   running sum, product, minimum, maximum and mean columns. The initial
+#'   and generated axes `y` (1D), `x` and `y` (2D), or `x`, `y`, and `z` (3D)
+#'   according to `.dimensions`. Each axis has running sum, product, minimum,
+#'   maximum and mean columns. The initial
 #'   value offsets the sum, minimum, maximum and mean and multiplies the
 #'   running product of one plus the axis value. With a prior, each axis
 #'   also has a residual column such as `residual_y`. Attributes

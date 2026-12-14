@@ -37,8 +37,8 @@
 #'
 #' @return An ungrouped tibble with a factor `walk_number`, an integer
 #'   `step_number` and `.n_coarse + 1` rows for each pair. The aligned fine
-#'   positions are in `y`, `x` and `y`, or `x`, `y`, and `z`, depending on
-#'   `.dimensions`.
+#'   positions are in `y` (1D), `x` and `y` (2D), or `x`, `y`, and `z` (3D)
+#'   according to `.dimensions`.
 #'
 #'   Columns ending in `_coarse` give the coarse positions. In one dimension,
 #'   `ml_diff` gives the fine-minus-coarse difference. In two or three

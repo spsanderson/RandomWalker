@@ -40,7 +40,8 @@ A tibble containing the generated random walks with columns:
 \itemize{
 \item \code{walk_number}: Factor representing the walk number.
 \item \code{step_number}: Step index.
-\item \code{value}: Value of the walk at each step.
+\item The walk values at each step are in \code{y} (1D), \code{x} and \code{y} (2D),
+or \code{x}, \code{y}, and \code{z} (3D) according to \code{.dimensions}.
 \item Cumulative statistics: cum_sum, cum_prod, cum_min, cum_max, cum_mean.
 }
 
