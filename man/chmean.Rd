@@ -16,8 +16,8 @@ A numeric vector
 A function to return the cumulative harmonic mean of a vector.
 }
 \details{
-A function to return the cumulative harmonic mean of a vector.
-\code{1 / (cumsum(1 / .x))}
+Each prefix's harmonic mean is its length divided by the sum of its
+reciprocals: \code{seq_along(.x) / cumsum(1 / .x)}.
 }
 \examples{
 x <- mtcars$mpg
