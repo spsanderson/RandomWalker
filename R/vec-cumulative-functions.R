@@ -225,8 +225,8 @@ cgmean <- function(.x) {
 #' @author Steven P. Sanderson II, MPH
 #'
 #' @details
-#' A function to return the cumulative harmonic mean of a vector.
-#' `1 / (cumsum(1 / .x))`
+#' Each prefix's harmonic mean is its length divided by the sum of its
+#' reciprocals: `seq_along(.x) / cumsum(1 / .x)`.
 #'
 #' @description
 #' A function to return the cumulative harmonic mean of a vector.
@@ -247,7 +247,7 @@ NULL
 #' @export
 
 chmean <- function(.x) {
-  1 / (cumsum(1 / .x))
+  seq_along(.x) / cumsum(1 / .x)
 }
 
 #' Cumulative Mean
