@@ -96,6 +96,7 @@ Other Generator Functions:
 \code{\link[=random_f_walk]{random_f_walk()}},
 \code{\link[=random_gamma_walk]{random_gamma_walk()}},
 \code{\link[=random_geometric_walk]{random_geometric_walk()}},
+\code{\link[=random_graph_walk]{random_graph_walk()}},
 \code{\link[=random_hypergeometric_walk]{random_hypergeometric_walk()}},
 \code{\link[=random_logistic_walk]{random_logistic_walk()}},
 \code{\link[=random_lognormal_walk]{random_lognormal_walk()}},
