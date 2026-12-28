@@ -30,6 +30,10 @@ None
    paths driven by shared Brownian increments (#335).
 9. Add `alternating_levy_walk()` for two-regime Pareto steps with optional
    first-exit tracking in a finite domain (#336).
+10. Add `rw_escape_prob()` to measure one-step crossings between two groups,
+    `greedy_escape_edge()` to suggest a directed link, and `random_graph_walk()`
+    to simulate node visits in one to three dimensions. The generator uses
+    a two-node graph by default (#342).
 
 ## Minor Fixes and Improvements
 

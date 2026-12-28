@@ -58,7 +58,8 @@ summarize_walks(walk_data, y, .group_var = NULL) |>
 Other Statistic Functions:
 \code{\link[=calibrate_walk_correlation]{calibrate_walk_correlation()}},
 \code{\link[=chiral_signed_area]{chiral_signed_area()}},
-\code{\link[=record_age_stats]{record_age_stats()}}
+\code{\link[=record_age_stats]{record_age_stats()}},
+\code{\link[=rw_escape_prob]{rw_escape_prob()}}
 }
 \author{
 Steven P. Sanderson II, MPH

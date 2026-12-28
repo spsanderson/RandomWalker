@@ -106,6 +106,7 @@ calibrate_walk_correlation(sampled, walk_y, .null_model = "resampled", .n_sim = 
 Other Statistic Functions:
 \code{\link[=chiral_signed_area]{chiral_signed_area()}},
 \code{\link[=record_age_stats]{record_age_stats()}},
+\code{\link[=rw_escape_prob]{rw_escape_prob()}},
 \code{\link[=summarize_walks]{summarize_walks()}}
 }
 \author{

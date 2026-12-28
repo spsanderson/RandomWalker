@@ -30,6 +30,7 @@ Other Utility Functions:
 \code{\link[=convert_snake_to_title_case]{convert_snake_to_title_case()}},
 \code{\link[=generate_caption]{generate_caption()}},
 \code{\link[=get_attributes]{get_attributes()}},
+\code{\link[=greedy_escape_edge]{greedy_escape_edge()}},
 \code{\link[=rand_walk_helper]{rand_walk_helper()}},
 \code{\link[=running_quantile]{running_quantile()}},
 \code{\link[=std_cum_max_augment]{std_cum_max_augment()}},
