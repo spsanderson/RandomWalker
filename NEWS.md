@@ -47,6 +47,9 @@ None
 14. Add `branching_repellent_walk()` to simulate branching Gaussian populations
     in one to three dimensions with local repulsion, a population cap, and
     scaled particle positions (#346).
+15. Add `volterra_cir_walk()` to simulate variance paths and track integrated
+    variance in one to three dimensions using a nonnegative truncated update
+    or an Euler update (#347).
 
 ## Minor Fixes and Improvements
 
