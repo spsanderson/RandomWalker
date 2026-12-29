@@ -100,6 +100,7 @@ with a length-dependent local power exponent}. Physical Review E, 114,
 
 Other Generator Functions:
 \code{\link[=adaptive_walk]{adaptive_walk()}},
+\code{\link[=branching_repellent_walk]{branching_repellent_walk()}},
 \code{\link[=brownian_motion]{brownian_motion()}},
 \code{\link[=cointegrated_walk]{cointegrated_walk()}},
 \code{\link[=coupled_sde_walk]{coupled_sde_walk()}},
@@ -140,6 +141,7 @@ Other Generator Functions:
 \code{\link[=self_interacting_walk]{self_interacting_walk()}}
 
 Other Continuous Distribution:
+\code{\link[=branching_repellent_walk]{branching_repellent_walk()}},
 \code{\link[=brownian_motion]{brownian_motion()}},
 \code{\link[=cointegrated_walk]{cointegrated_walk()}},
 \code{\link[=coupled_sde_walk]{coupled_sde_walk()}},

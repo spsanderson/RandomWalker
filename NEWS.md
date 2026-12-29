@@ -44,6 +44,9 @@ None
 13. Add `once_reinforced_walk()` to simulate lattice walks that reinforce
     each edge on its first crossing and track distance from the origin
     and cumulative site revisits (#345).
+14. Add `branching_repellent_walk()` to simulate branching Gaussian populations
+    in one to three dimensions with local repulsion, a population cap, and
+    scaled particle positions (#346).
 
 ## Minor Fixes and Improvements
 
