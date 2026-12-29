@@ -34,6 +34,9 @@ None
     `greedy_escape_edge()` to suggest a directed link, and `random_graph_walk()`
     to simulate node visits in one to three dimensions. The generator uses
     a two-node graph by default (#342).
+11. Add `dynamic_resistance_walk()` for walks with heavy-tailed edge
+    resistances and lifetimes, and `increment_second_moment()` to measure
+    mean squared position changes over observation lags (#343).
 
 ## Minor Fixes and Improvements
 

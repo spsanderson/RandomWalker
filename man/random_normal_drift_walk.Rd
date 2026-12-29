@@ -81,6 +81,7 @@ Other Generator Functions:
 \code{\link[=custom_walk]{custom_walk()}},
 \code{\link[=discrete_walk]{discrete_walk()}},
 \code{\link[=double_pendulum_walk]{double_pendulum_walk()}},
+\code{\link[=dynamic_resistance_walk]{dynamic_resistance_walk()}},
 \code{\link[=geometric_brownian_motion]{geometric_brownian_motion()}},
 \code{\link[=random_beta_walk]{random_beta_walk()}},
 \code{\link[=random_binomial_walk]{random_binomial_walk()}},
