@@ -81,6 +81,7 @@ export(subset_walks)
 export(summarise_walks)
 export(summarize_walks)
 export(visualize_walks)
+export(volterra_cir_walk)
 importFrom(rlang,
   "%||%",
   .data

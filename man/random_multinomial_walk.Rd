@@ -124,7 +124,8 @@ Other Generator Functions:
 \code{\link[=random_weibull_walk]{random_weibull_walk()}},
 \code{\link[=random_wilcox_walk]{random_wilcox_walk()}},
 \code{\link[=random_wilcoxon_sr_walk]{random_wilcoxon_sr_walk()}},
-\code{\link[=self_interacting_walk]{self_interacting_walk()}}
+\code{\link[=self_interacting_walk]{self_interacting_walk()}},
+\code{\link[=volterra_cir_walk]{volterra_cir_walk()}}
 
 Other Discrete Distribution:
 \code{\link[=discrete_walk]{discrete_walk()}},
