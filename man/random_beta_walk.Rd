@@ -92,6 +92,7 @@ Other Generator Functions:
 \code{\link[=double_pendulum_walk]{double_pendulum_walk()}},
 \code{\link[=dynamic_resistance_walk]{dynamic_resistance_walk()}},
 \code{\link[=geometric_brownian_motion]{geometric_brownian_motion()}},
+\code{\link[=once_reinforced_walk]{once_reinforced_walk()}},
 \code{\link[=random_binomial_walk]{random_binomial_walk()}},
 \code{\link[=random_cauchy_walk]{random_cauchy_walk()}},
 \code{\link[=random_chiral_walk]{random_chiral_walk()}},
