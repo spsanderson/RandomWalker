@@ -41,6 +41,9 @@ None
     dimensions and `drw_spectral_summary()` for Fourier coefficients, power
     summaries, covariance matrices, and per-frequency false-alarm estimates
     (#344).
+13. Add `once_reinforced_walk()` to simulate lattice walks that reinforce
+    each edge on its first crossing and track distance from the origin
+    and cumulative site revisits (#345).
 
 ## Minor Fixes and Improvements
 
