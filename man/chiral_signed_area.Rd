@@ -40,6 +40,7 @@ chiral_signed_area(walks)
 \seealso{
 Other Statistic Functions:
 \code{\link[=calibrate_walk_correlation]{calibrate_walk_correlation()}},
+\code{\link[=drw_spectral_summary]{drw_spectral_summary()}},
 \code{\link[=increment_second_moment]{increment_second_moment()}},
 \code{\link[=record_age_stats]{record_age_stats()}},
 \code{\link[=rw_escape_prob]{rw_escape_prob()}},

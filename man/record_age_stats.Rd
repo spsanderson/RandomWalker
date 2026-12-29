@@ -47,6 +47,7 @@ Physical Review Letters, 137, 237102. \doi{10.1103/mrkp-r8dk}
 Other Statistic Functions:
 \code{\link[=calibrate_walk_correlation]{calibrate_walk_correlation()}},
 \code{\link[=chiral_signed_area]{chiral_signed_area()}},
+\code{\link[=drw_spectral_summary]{drw_spectral_summary()}},
 \code{\link[=increment_second_moment]{increment_second_moment()}},
 \code{\link[=rw_escape_prob]{rw_escape_prob()}},
 \code{\link[=summarize_walks]{summarize_walks()}}

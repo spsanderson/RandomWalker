@@ -46,6 +46,7 @@ arXiv:2612.27202. \doi{10.48550/arXiv.2612.27202}
 Other Statistic Functions:
 \code{\link[=calibrate_walk_correlation]{calibrate_walk_correlation()}},
 \code{\link[=chiral_signed_area]{chiral_signed_area()}},
+\code{\link[=drw_spectral_summary]{drw_spectral_summary()}},
 \code{\link[=record_age_stats]{record_age_stats()}},
 \code{\link[=rw_escape_prob]{rw_escape_prob()}},
 \code{\link[=summarize_walks]{summarize_walks()}}

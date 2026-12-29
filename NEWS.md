@@ -37,6 +37,10 @@ None
 11. Add `dynamic_resistance_walk()` for walks with heavy-tailed edge
     resistances and lifetimes, and `increment_second_moment()` to measure
     mean squared position changes over observation lags (#343).
+12. Add `damped_random_walk()` for mean-reverting paths in one to three
+    dimensions and `drw_spectral_summary()` for Fourier coefficients, power
+    summaries, covariance matrices, and per-frequency false-alarm estimates
+    (#344).
 
 ## Minor Fixes and Improvements
 
