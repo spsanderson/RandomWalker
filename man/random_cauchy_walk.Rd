@@ -79,6 +79,7 @@ random_cauchy_walk(.dimensions = 3, .location = c(0, 1, 2), .scale = c(1, 2, 3))
 Other Generator Functions:
 \code{\link[=adaptive_walk]{adaptive_walk()}},
 \code{\link[=alternating_levy_walk]{alternating_levy_walk()}},
+\code{\link[=branching_repellent_walk]{branching_repellent_walk()}},
 \code{\link[=brownian_motion]{brownian_motion()}},
 \code{\link[=cointegrated_walk]{cointegrated_walk()}},
 \code{\link[=coupled_sde_walk]{coupled_sde_walk()}},
@@ -119,6 +120,7 @@ Other Generator Functions:
 
 Other Continuous Distribution:
 \code{\link[=alternating_levy_walk]{alternating_levy_walk()}},
+\code{\link[=branching_repellent_walk]{branching_repellent_walk()}},
 \code{\link[=brownian_motion]{brownian_motion()}},
 \code{\link[=cointegrated_walk]{cointegrated_walk()}},
 \code{\link[=coupled_sde_walk]{coupled_sde_walk()}},
